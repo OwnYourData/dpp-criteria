@@ -7,7 +7,7 @@ operator:
   country: AT
 entry:
   source: operator
-  as_of: 2026-10-29
+  as_of: 2026-12-16
 licence:
   text: not stated
   spdx: []
@@ -17,7 +17,7 @@ example_passports:
 check:
   mode: full-daily
 contact: office@v2c2.at
-api_base: https://agentport.v2c2.at/dpp-api
+api_base: https://agentport.v2c2.at/api/v1
 features: []
 test_data:
   productId: https://agentport.v2c2.at/p/EVP75-2026-000123
