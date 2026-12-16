@@ -196,12 +196,19 @@ content:
       sh:message: '[DPP-DAT-014] digitalProductPassportId does not start with a URI scheme such as https:
         or urn:; 4.1.2.1 recommends basing it on a URI.'
     - sh:path: dppStatus
-      sh:pattern: ^(active|inactive|archived|invalid)$
-      sh:flags: i
+      sh:or:
+        '@list':
+        - sh:pattern: ^(active|inactive|archived|invalid)$
+          sh:flags: i
+        - sh:in:
+            '@list':
+            - https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#validStatus
+            - https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#invalidStatus
       sh:severity:
         '@id': sh:Warning
       sh:message: '[DPP-DAT-014] dppStatus is none of the example values active, inactive, archived, invalid
-        (allowed if a legal act defines it).'
+        and no concept of the EU vocabulary instance-status (validStatus, invalidStatus); allowed if a legal
+        act defines it.'
   - type: OverlayShacl
     base: DigitalProductPassport
     name: DppResponsibleOperator
@@ -221,15 +228,26 @@ content:
       '@id': DigitalProductPassport
     sh:property:
     - sh:path: granularity
-      sh:pattern: ^(model|batch|item)$
-      sh:flags: i
-      sh:message: '[DPP-DAT-015] granularity is one of model, batch, item (4.1.2.2).'
+      sh:or:
+        '@list':
+        - sh:pattern: ^(model|batch|item)$
+          sh:flags: i
+        - sh:in:
+            '@list':
+            - https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#model
+            - https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#batch
+            - https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#item
+      sh:message: '[DPP-DAT-015] granularity is one of model, batch, item (4.1.2.2) or the matching concept
+        of the EU vocabulary granularity-level.'
     - sh:path: granularity
       sh:in:
         '@list':
         - model
         - batch
         - item
+        - https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#model
+        - https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#batch
+        - https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#item
       sh:severity:
         '@id': sh:Warning
       sh:message: '[DPP-DAT-015] granularity is not exactly model, batch or item; 4.1.2.2 lists the values
@@ -384,8 +402,11 @@ content:
               sh:pattern: ^https://[^/\s]+(/[^\s?#]*)?/01/[0-9]{8,14}.*/21/
           - sh:property:
               sh:path: granularity
-              sh:pattern: ^item$
-              sh:flags: i
+              sh:or:
+                '@list':
+                - sh:pattern: ^item$
+                  sh:flags: i
+                - sh:hasValue: https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#item
       - sh:and:
           '@list':
           - sh:property:
@@ -397,8 +418,11 @@ content:
                 sh:pattern: ^https://[^/\s]+(/[^\s?#]*)?/01/[0-9]{8,14}.*/21/
           - sh:property:
               sh:path: granularity
-              sh:pattern: ^batch$
-              sh:flags: i
+              sh:or:
+                '@list':
+                - sh:pattern: ^batch$
+                  sh:flags: i
+                - sh:hasValue: https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#batch
       - sh:and:
           '@list':
           - sh:not:
@@ -407,10 +431,14 @@ content:
                 sh:pattern: ^https://[^/\s]+(/[^\s?#]*)?/01/[0-9]{8,14}.*/(10|21)/
           - sh:property:
               sh:path: granularity
-              sh:pattern: ^model$
-              sh:flags: i
+              sh:or:
+                '@list':
+                - sh:pattern: ^model$
+                  sh:flags: i
+                - sh:hasValue: https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#model
     sh:message: '[DPP-CFG-005] granularity matches the level of the GS1 Digital Link identifier: /21/
-      item, /10/ batch, otherwise model (EN 18219 5.2, 4.4.2).'
+      item, /10/ batch, otherwise model (EN 18219 5.2, 4.4.2); a concept of the EU vocabulary
+      granularity-level counts as its value.'
   - type: OverlayShacl
     base: DigitalProductPassport
     name: DppTopElementTypes

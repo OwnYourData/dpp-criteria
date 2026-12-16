@@ -1,5 +1,5 @@
 id: DPP-CFG-005
-version: 2
+version: 3
 status: proposed
 title: Granularity matches the product identifier
 statement: >-
@@ -30,5 +30,10 @@ catalogue_ref:
 notes: >-
   Checked in the SOyA structure DigitalProductPassport for identifiers in GS1
   Digital Link form (ID scheme 1, EN 18219 5.2.2.1): /21/ means item, /10/ batch,
-  otherwise model. Other schemes do not encode the level and are not rated. The
-  allowed values are checked by DPP-DAT-015.
+  otherwise model. Other schemes do not encode the level and are not rated. A
+  concept of the vocabulary granularity-level in the Semantic Data Artifacts
+  1.0.0 of the EU DPP registry (European Commission, 30 October 2026) is compared
+  as the value it stands for:
+  https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#model,
+  #batch and #item. The allowed values are
+  checked by DPP-DAT-015.
