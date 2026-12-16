@@ -1,5 +1,5 @@
 id: DPP-DAT-015
-version: 2
+version: 3
 status: proposed
 title: Granularity uses the EN 18223 values
 statement: >-
@@ -19,4 +19,10 @@ catalogue_ref: DPP-DAT-015
 notes: >-
   Checked in the SOyA structure DigitalProductPassport. The standard lists the
   values in lower case, its serialization example writes "Model". Other
-  capitalisation therefore only gives a warning.
+  capitalisation therefore only gives a warning. The concepts model, batch and
+  item of the vocabulary granularity-level in the Semantic
+  Data Artifacts 1.0.0 of the EU DPP registry (European Commission, 30 October
+  2026) count as the same values:
+  https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#model,
+  #batch and #item pass without warning. Any other IRI fails, including other
+  capitalisation of these IRIs.

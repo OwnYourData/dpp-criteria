@@ -173,7 +173,7 @@ How to read the entries:
 
 **Granularity matches the product identifier**
 
-**MUST** · checked on: published passport · automated · status: proposed · version 2
+**MUST** · checked on: published passport · automated · status: proposed · version 3
 
 > The granularity of a DPP MUST match the level (model, batch or item) that its unique product identifier identifies.
 
@@ -185,7 +185,7 @@ How to read the entries:
 
 **How it is checked** The passport fetched via the product identifier is validated against the SHACL shapes of the SOyA structure [`DigitalProductPassport`](../soya/DigitalProductPassport.yml); only the results tagged with this criterion's ID count.
 
-**Notes** Checked in the SOyA structure DigitalProductPassport for identifiers in GS1 Digital Link form (ID scheme 1, EN 18219 5.2.2.1): /21/ means item, /10/ batch, otherwise model. Other schemes do not encode the level and are not rated. The allowed values are checked by DPP-DAT-015.
+**Notes** Checked in the SOyA structure DigitalProductPassport for identifiers in GS1 Digital Link form (ID scheme 1, EN 18219 5.2.2.1): /21/ means item, /10/ batch, otherwise model. Other schemes do not encode the level and are not rated. A concept of the vocabulary granularity-level in the Semantic Data Artifacts 1.0.0 of the EU DPP registry (European Commission, 30 October 2026) is compared as the value it stands for: https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#model, #batch and #item. The allowed values are checked by DPP-DAT-015.
 
 Catalogue rows: DPP-CFG-005, DPP-DAT-019, DPP-ID-033 · Source: [cfg/DPP-CFG-005.yaml](cfg/DPP-CFG-005.yaml)
 
@@ -500,7 +500,7 @@ Catalogue rows: DPP-DAT-011, DPP-STO-031, DPP-STO-040 · Source: [dat/DPP-DAT-01
 
 **Passport header uses the EN 18223 attributes**
 
-**MUST** · checked on: published passport · automated · status: proposed · version 2
+**MUST** · checked on: published passport · automated · status: proposed · version 3
 
 > A DPP MUST carry the attributes of the DigitalProductPassport class under their published names, including all mandatory ones (digitalProductPassportId, uniqueProductIdentifier, granularity, dppSchemaVersion, dppStatus, lastUpdated, economicOperatorId).
 
@@ -510,7 +510,7 @@ Catalogue rows: DPP-DAT-011, DPP-STO-031, DPP-STO-040 · Source: [dat/DPP-DAT-01
 
 **How it is checked** The passport fetched via the product identifier is validated against the SHACL shapes of the SOyA structure [`DigitalProductPassport`](../soya/DigitalProductPassport.yml); only the results tagged with this criterion's ID count.
 
-**Notes** facilityId is optional (0..1), contentSpecificationIds may repeat (0..\*). lastUpdated is an ISO 8601 UTC timestamp. dppStatus is a free string; values outside the examples active, inactive, archived, invalid give a warning, independent of capitalisation. dppSchemaVersion and contentSpecificationIds are strings and are not resolved. A passport ID that is not a URI gives a warning. Draft-era names (ProductID, DPPStatus, …) fail because the published attribute is missing.
+**Notes** facilityId is optional (0..1), contentSpecificationIds may repeat (0..\*). lastUpdated is an ISO 8601 UTC timestamp. dppStatus is a free string; values outside the examples active, inactive, archived, invalid give a warning, independent of capitalisation. The concepts of the vocabulary instance-status in the Semantic Data Artifacts 1.0.0 of the EU DPP registry (European Commission, 30 October 2026) give no warning: https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#validStatus and #invalidStatus. dppSchemaVersion and contentSpecificationIds are strings and are not resolved. A passport ID that is not a URI gives a warning. Draft-era names (ProductID, DPPStatus, …) fail because the published attribute is missing.
 
 Catalogue rows: DPP-DAT-014, DPP-CRT-009, DPP-DAT-007, DPP-DAT-009, DPP-ID-025 · Source: [dat/DPP-DAT-014.yaml](dat/DPP-DAT-014.yaml)
 
@@ -518,7 +518,7 @@ Catalogue rows: DPP-DAT-014, DPP-CRT-009, DPP-DAT-007, DPP-DAT-009, DPP-ID-025 �
 
 **Granularity uses the EN 18223 values**
 
-**MUST** · checked on: published passport · automated · status: proposed · version 2
+**MUST** · checked on: published passport · automated · status: proposed · version 3
 
 > The attribute granularity MUST take one of the values model, batch or item.
 
@@ -528,7 +528,7 @@ Catalogue rows: DPP-DAT-014, DPP-CRT-009, DPP-DAT-007, DPP-DAT-009, DPP-ID-025 �
 
 **How it is checked** The passport fetched via the product identifier is validated against the SHACL shapes of the SOyA structure [`DigitalProductPassport`](../soya/DigitalProductPassport.yml); only the results tagged with this criterion's ID count.
 
-**Notes** Checked in the SOyA structure DigitalProductPassport. The standard lists the values in lower case, its serialization example writes "Model". Other capitalisation therefore only gives a warning.
+**Notes** Checked in the SOyA structure DigitalProductPassport. The standard lists the values in lower case, its serialization example writes "Model". Other capitalisation therefore only gives a warning. The concepts model, batch and item of the vocabulary granularity-level in the Semantic Data Artifacts 1.0.0 of the EU DPP registry (European Commission, 30 October 2026) count as the same values: https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#model, #batch and #item pass without warning. Any other IRI fails, including other capitalisation of these IRIs.
 
 Catalogue rows: DPP-DAT-015 · Source: [dat/DPP-DAT-015.yaml](dat/DPP-DAT-015.yaml)
 
