@@ -118,7 +118,7 @@ Every pull request runs the workflow `validate` with four jobs:
 
 | Job | What it checks |
 |---|---|
-| `schema` | criteria, service entries and data points against the JSON Schemas in `schema/`; the schema test vectors in `tests/schema/`; file names match the `id` |
+| `schema` | criteria, service entries, data points and artifact sets against the JSON Schemas in `schema/`; the schema test vectors in `tests/schema/`; file names match the `id` |
 | `jsonpath` | JSONPath expressions and the patterns of `match()`/`search()` in the criteria, with their test vectors |
 | `catalogue` | `criteria/README.md`, `datapoints/README.md` and the funding notice in `README.md` match their sources |
 | `structures` | the SOyA structures against the test vectors in `tests/soya/`, in the same SOyA image that dpplint uses |
@@ -132,6 +132,7 @@ PATH="/tmp/dppc-venv/bin:$PATH"
 check-jsonschema --schemafile schema/criterion.schema.json criteria/*/*.yaml
 check-jsonschema --schemafile schema/service.schema.json services/*.yaml
 check-jsonschema --schemafile schema/datapoint.schema.json datapoints/*/*.yaml
+check-jsonschema --schemafile schema/artifact.schema.json artifacts/*.yaml
 sh scripts/test_schema.sh
 python3 scripts/check_jsonpath_patterns.py
 sh scripts/test_jsonpath_patterns.sh
@@ -177,7 +178,8 @@ you agree that it is licensed under the licence of the folder it changes (see
 [NOTICE](NOTICE) and "License" in [README.md](README.md#license)):
 
 - the Apache License 2.0 for criteria, schemas, structures, service entries,
-  scripts, tests, documentation and the data points outside `datapoints/batt/`;
+  artifact set descriptions, scripts, tests, documentation and the data points
+  outside `datapoints/batt/`;
 - CC BY 4.0 for changes to `datapoints/batt/` and to `semantic_ids` taken from
   IDTA submodel templates, which are adapted from material under that licence.
 

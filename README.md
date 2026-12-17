@@ -9,8 +9,9 @@ standards EN 18216, EN 18219, EN 18220, EN 18221, EN 18222 and EN 18223.
 - `datapoints/` – one YAML file per data point that EU legal acts require or allow in a passport (ESPR, toy safety, construction products, EUDR, batteries); [datapoints/README.md](datapoints/README.md) lists them all in readable form
 - `soya/` – SOyA structures with the SHACL shapes of the passport checks, see [soya/README.md](soya/README.md)
 - `tests/soya/` – test vectors for the structures
+- `artifacts/` – descriptions of third-party artifact sets that checks use (where a runner fetches them, their licence and the SHA-256 of each file); the files themselves are not in this repository
 - `tests/schema/` – valid and invalid examples for the JSON Schemas
-- `schema/` – JSON Schemas for the three file types
+- `schema/` – JSON Schemas for the four file types
 - `scripts/` – build and test the structures with the SOyA web-cli, run the schema test vectors, render `criteria/README.md`, `datapoints/README.md` and the funding notice in this README
 - `config/funding.yml` – the funding notice, the one place where its wording is kept
 
@@ -94,7 +95,7 @@ third parties.
 
 | Path | Licence |
 |---|---|
-| `criteria/`, `schema/`, `services/`, `soya/`, `scripts/`, `tests/`, `config/`, documentation | [Apache License 2.0](LICENSE) |
+| `criteria/`, `schema/`, `services/`, `soya/`, `scripts/`, `tests/`, `config/`, `artifacts/`, documentation | [Apache License 2.0](LICENSE); `artifacts/` only describes third-party files (such as the EU registry's Semantic Data Artifacts under EUPL 1.2) and holds no copy of them |
 | `datapoints/espr/`, `datapoints/cpr/`, `datapoints/toy/`, `datapoints/eudr/`, the other sections of `datapoints/README.md` | [Apache License 2.0](LICENSE), except the `semantic_ids` from IDTA |
 | `datapoints/batt/` and its section in `datapoints/README.md` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted from the European Commission's battery passport guidance |
 | `semantic_ids` with `scheme: idta-cds` (all data points) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from the IDTA submodel templates |

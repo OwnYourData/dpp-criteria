@@ -8,9 +8,11 @@ parties under the terms named for it.
 Which licence applies where
 ---------------------------
 
-criteria/, schema/, services/, soya/, scripts/, tests/, config/, .github/
-and the documentation in the repository root
-    Apache License 2.0.
+criteria/, schema/, services/, soya/, scripts/, tests/, config/,
+artifacts/, .github/ and the documentation in the repository root
+    Apache License 2.0. The files in artifacts/ only describe third-party
+    artifact sets (version, source, licence, SHA-256 of each file); the
+    artifacts themselves are not in this repository.
 
 datapoints/espr/, datapoints/cpr/, datapoints/toy/, datapoints/eudr/
 and datapoints/README.md
@@ -59,3 +61,6 @@ Not in this repository
 No text of licensed standards (EN, ISO, IEC) is reproduced; criteria
 paraphrase their sources and cite the clauses. No ECLASS content is
 included; the schema rejects the scheme `eclass` until its use is cleared.
+No file of the Semantic Data Artifacts of the EU DPP registry (EUPL 1.2) is
+included; artifacts/eu-dpp-1.0.0.yaml names them, and the runner fetches
+them unchanged.

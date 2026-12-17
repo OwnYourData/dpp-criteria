@@ -1380,7 +1380,7 @@ Catalogue rows: DPP-OPS-006 · Source: [ops/DPP-OPS-006.yaml](ops/DPP-OPS-006.ya
 
 **Battery passport exposes the public Annex XIII data**
 
-**MUST** · checked on: published passport · automated · status: proposed · version 1
+**MUST** · checked on: published passport · automated · status: proposed · version 2
 
 > A battery passport MUST make the information that Annex XIII lists as public accessible to everyone.
 
@@ -1388,11 +1388,11 @@ Catalogue rows: DPP-OPS-006 · Source: [ops/DPP-OPS-006.yaml](ops/DPP-OPS-006.ya
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Art. 77(2), second subparagraph, point (a); Annex XIII, point 1 (regulation)
 
-**Applies only if** the passport meets: `$.contentSpecificationIds[?search(@, '[Bb]atter')]` exists (otherwise skipped).
+**Applies only if** the passport meets: `$.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/product/batteries/[0-9]+[.][0-9]+[.][0-9]+')]` exists (otherwise skipped).
 
-**How it is checked** The passport fetched via the product identifier is validated against the SHACL shapes of the SOyA structure `DigitalProductPassportBattery`; only the results tagged with this criterion's ID count.
+**How it is checked** The passport fetched via the product identifier must name the content specification `https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0` and is validated against the JSON Schema `https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0/schemas/pub-batteries.schema.json` of the artifact set `eu-dpp-1.0.0`; 3 further schemas apply if it names their content specification. Findings of `https://repository.product-passport.ec.europa.eu/core/1.0.0/schemas/core.schema.json` are not reported. Every value that is an IRI of a concept scheme of the artifact set must be a concept of that scheme. A passport in the expanded full serialization is not evaluated.
 
-**Notes** The SOyA structure DigitalProductPassportBattery takes its shapes from the OpenEPCIS validator resources (Apache 2.0). The rule that recognises a battery passport is fixed together with the linter.
+**Notes** Checked with the JSON Schemas of the public view (pub) in the Semantic Data Artifacts 1.0.0 of the EU DPP registry (European Commission, 30 October 2026; artifacts/eu-dpp-1.0.0.yaml): the schema for batteries and, if the passport names the content specification of a subgroup (electric vehicle, industrial, light means of transport), the schema of that subgroup. Values that are concepts of the vocabularies of the release, such as the battery category or the chemistry, must be concepts of the vocabulary they name. The header of the core schema is not reported here; DPP-DAT-014 and the other header criteria check it. The schemas describe the compressed serialization of EN 18223 (5.2); a passport in the expanded full serialization (Annex A, an elements array) is not evaluated. A battery passport that names no content specification of the EU registry is not rated; one that names another version than 1.0.0 is not evaluated. The artifacts are licensed under EUPL 1.2. This repository holds no copy of them: the runner fetches the files unchanged when it is built and checks them against their SHA-256.
 
 Catalogue rows: DPP-BAT-002 · Source: [bat/DPP-BAT-002.yaml](bat/DPP-BAT-002.yaml)
 

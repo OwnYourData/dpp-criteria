@@ -334,6 +334,27 @@ def describe_links(c):
     return [s]
 
 
+def describe_json_schema(c):
+    always = [code(x["schema"]) for x in c.get("schemas", []) if "if_content_specification" not in x]
+    cond = [x for x in c.get("schemas", []) if "if_content_specification" in x]
+    s = (f"The passport fetched via the product identifier must name the content specification "
+         f"{code(c['content_specification'])} and is validated against the JSON "
+         f"{'Schema' if len(always) == 1 else 'Schemas'} {', '.join(always)} of the artifact set "
+         f"{code(c['artifacts'])}")
+    if cond:
+        s += (f"; {len(cond)} further {'schema applies' if len(cond) == 1 else 'schemas apply'} "
+              f"if it names {'its' if len(cond) == 1 else 'their'} content specification")
+    s += "."
+    if c.get("exclude_findings_of"):
+        s += " Findings of " + ", ".join(code(x) for x in c["exclude_findings_of"]) + " are not reported."
+    if c.get("vocabularies"):
+        s += (" Every value that is an IRI of a concept scheme of the artifact set must be a "
+              "concept of that scheme.")
+    if c.get("serialization") == "compressed":
+        s += " A passport in the expanded full serialization is not evaluated."
+    return [s]
+
+
 def describe_declaration(c):
     return ["The service entry must contain a self-declaration for this criterion with a "
             "statement and an evidence URL. Only its presence and that the URL answers are "
@@ -350,6 +371,7 @@ DESCRIBE = {
     "links": describe_links,
     "html": describe_html,
     "element_ids": describe_element_ids,
+    "json_schema": describe_json_schema,
     "declaration": describe_declaration,
 }
 
