@@ -1,11 +1,11 @@
 id: DP-BATT-041
-version: 1
+version: 2
 regime: BATT
 tier: regime
-name: Cadmium or lead symbol
+name: Separate collection symbol
 term: marking requirements
 description: >-
-  The marking with the chemical symbol for cadmium or lead.
+  The marking with the symbol for separate collection of batteries.
 granularity: battery model
 provided_by: >-
   economic operator that places the battery on the market (Art. 77(4)); after
@@ -17,23 +17,22 @@ access_notes: >-
   the general public.
 battery_applicability:
   ev:
-    status: if-applicable
-    note: >-
-      Where the battery has to bear the chemical symbol Cd or Pb.
+    status: mandatory
   lmt:
-    status: if-applicable
-    note: >-
-      Where the battery has to bear the chemical symbol Cd or Pb.
+    status: mandatory
   industrial:
-    status: if-applicable
-    note: >-
-      Where the battery has to bear the chemical symbol Cd or Pb.
+    status: mandatory
 basis:
 - source: Regulation (EU) 2023/1542 (Batteries)
-  clause: Annex XIII, point 1(q); Art. 13(5)
+  clause: Annex XIII, point 1(q); Art. 13(4)
   kind: regulation
   url: https://eur-lex.europa.eu/eli/reg/2023/1542/oj
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 2.0 of 15 August 2026"
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
   clause: data point 41
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
+semantic_ids:
+- scheme: eu-dpp
+  id: https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#separateCollectionSymbol
+  relation: same-as
+  source: European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0

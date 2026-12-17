@@ -26,7 +26,7 @@ Batteries Regulation in datapoints/README.md, which is generated from them
     Creative Commons Attribution 4.0 International (CC BY 4.0),
     https://creativecommons.org/licenses/by/4.0/
     Source: European Commission, Guidance Document: Digital Batteries
-    Passport – data points by category, version 2.0 of 15 August 2026,
+    Passport – data points by category, version 4 of 19 November 2026,
     © European Union, 2026,
     https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
     Changes: the numbering and the data points of the guidance are taken
@@ -54,6 +54,16 @@ Entries under `semantic_ids` with `scheme: iec-cdd`
     are taken as the IDTA templates name them and are used as free
     attributes under section 5 of the licence of the IEC CDD,
     https://cdd.iec.ch/CDD/iec61360/iec61360.nsf/License
+
+Entries under `semantic_ids` with `scheme: eu-dpp`
+    IRIs of concepts of the SKOS vocabularies in the European Commission's
+    DPP Registry - Semantic Data Artifacts 1.0.0, © European Union, 2026,
+    European Union Public Licence 1.2 (EUPL-1.2),
+    https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12
+    Only the identifiers are given; no labels, definitions, notes or other
+    content of the vocabularies, and no file of the artifact set, is in this
+    repository. The relations same-as and has-part are our own reading of
+    the concepts against the data points.
 
 Not in this repository
 ----------------------

@@ -100,10 +100,11 @@ third parties.
 | `datapoints/batt/` and its section in `datapoints/README.md` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted from the European Commission's battery passport guidance |
 | `semantic_ids` with `scheme: idta-cds` (all data points) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from the IDTA submodel templates |
 | `semantic_ids` with `scheme: iec-cdd` | free attributes of the IEC Common Data Dictionary, source: IEC |
+| `semantic_ids` with `scheme: eu-dpp` | identifiers only, from the vocabularies of the EU registry's Semantic Data Artifacts (© European Union, EUPL 1.2); no other content of the vocabularies |
 
 The battery data points in `datapoints/batt/` follow the numbering and data
 points of the European Commission's Guidance Document: Digital Batteries
-Passport – data points by category, version 2.0 of 15 August 2026,
+Passport – data points by category, version 4 of 19 November 2026,
 © European Union, 2026, reused under the
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence. Changes:
 names and descriptions paraphrased, applicability expressed in a structured
@@ -119,7 +120,12 @@ The semantic identifiers of the data points (`semantic_ids`) come from:
 - the IEC Common Data Dictionary (IEC 61360), source: IEC. The IRDIs are
   taken as named in the IDTA templates; they are free attributes under the
   [licence of the IEC CDD](https://cdd.iec.ch/CDD/iec61360/iec61360.nsf/License),
-  section 5.
+  section 5;
+- the SKOS vocabularies of the European Commission's DPP Registry – Semantic
+  Data Artifacts 1.0.0 (© European Union, 2026, EUPL 1.2), described in
+  [`artifacts/eu-dpp-1.0.0.yaml`](artifacts/eu-dpp-1.0.0.yaml). Only the IRIs of
+  the concepts are given, no labels, definitions or notes; the vocabularies
+  themselves are not in this repository.
 
 Contributions are accepted under the licence of the folder they change, see
 [CONTRIBUTING.md](CONTRIBUTING.md#10-licence-of-contributions).

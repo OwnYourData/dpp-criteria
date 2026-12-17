@@ -1,5 +1,5 @@
 id: DP-BATT-069
-version: 1
+version: 2
 regime: BATT
 tier: regime
 name: Negative events
@@ -21,21 +21,26 @@ battery_applicability:
   ev:
     status: if-applicable
     note: >-
-      Where such information and data result from the use of the battery.
+      From the time the battery is first used.
   lmt:
     status: if-applicable
     note: >-
-      Where such information and data result from the use of the battery.
+      From the time the battery is first used.
   industrial:
     status: if-applicable
     note: >-
-      Where such information and data result from the use of the battery.
+      From the time the battery is first used.
 basis:
 - source: Regulation (EU) 2023/1542 (Batteries)
   clause: Annex XIII, point 4(d)
   kind: regulation
   url: https://eur-lex.europa.eu/eli/reg/2023/1542/oj
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 2.0 of 15 August 2026"
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
   clause: data point 69
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
+semantic_ids:
+- scheme: eu-dpp
+  id: https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#negativeEvents
+  relation: same-as
+  source: European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0

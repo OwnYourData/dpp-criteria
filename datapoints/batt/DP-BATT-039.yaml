@@ -1,11 +1,11 @@
 id: DP-BATT-039
-version: 1
+version: 2
 regime: BATT
 tier: regime
-name: C-rate of the cycle-life test
+name: Charge C-rate of the cycle-life test
 term: c-rate of relevant cycle-life test
 description: >-
-  C-rate used in the relevant cycle-life test.
+  C-rate at which the battery is charged in the relevant cycle-life test.
 granularity: battery model
 provided_by: >-
   economic operator that places the battery on the market (Art. 77(4)); after
@@ -29,7 +29,12 @@ basis:
   clause: Annex XIII, point 1(p)
   kind: regulation
   url: https://eur-lex.europa.eu/eli/reg/2023/1542/oj
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 2.0 of 15 August 2026"
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
   clause: data point 39
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
+semantic_ids:
+- scheme: eu-dpp
+  id: https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#cycleLifeChargeCRate
+  relation: same-as
+  source: European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0

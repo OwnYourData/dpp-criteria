@@ -1,5 +1,5 @@
 id: DP-BATT-018
-version: 1
+version: 2
 regime: BATT
 tier: regime
 name: Carbon footprint label
@@ -20,23 +20,26 @@ battery_applicability:
     status: not-to-be-filled
     reason: pending-implementing-act
     note: >-
-      The format is to be specified by an implementing act.
+      Not to be provided as of 18 February 2027; the format is to be specified by an
+      implementing act.
   lmt:
     status: not-to-be-filled
     reason: pending-implementing-act
     note: >-
-      The format is to be specified by an implementing act.
+      Not to be provided as of 18 February 2027; the format is to be specified by an
+      implementing act.
   industrial:
     status: not-to-be-filled
     reason: pending-implementing-act
     note: >-
-      The format is to be specified by an implementing act.
+      Not to be provided as of 18 February 2027; the format is to be specified by an
+      implementing act.
 basis:
 - source: Regulation (EU) 2023/1542 (Batteries)
   clause: Annex XIII, point 1(c); Art. 7(2)
   kind: regulation
   url: https://eur-lex.europa.eu/eli/reg/2023/1542/oj
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 2.0 of 15 August 2026"
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
   clause: data point 18
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en

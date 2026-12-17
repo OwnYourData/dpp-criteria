@@ -1,5 +1,5 @@
 id: DP-BATT-019
-version: 1
+version: 2
 regime: BATT
 tier: regime
 name: Responsible sourcing information
@@ -20,27 +20,27 @@ battery_applicability:
   ev:
     status: not-to-be-filled
     reason: applies-later
-    applies_from: "2027-08"
+    applies_from: "2028-08-18"
     note: >-
-      Required as provided in Art. 48(1).
+      Required as provided in Art. 52(3).
   lmt:
     status: not-to-be-filled
     reason: applies-later
-    applies_from: "2027-08"
+    applies_from: "2028-08-18"
     note: >-
-      Required as provided in Art. 48(1).
+      Required as provided in Art. 52(3).
   industrial:
     status: not-to-be-filled
     reason: applies-later
-    applies_from: "2027-08"
+    applies_from: "2028-08-18"
     note: >-
-      Required as provided in Art. 48(1).
+      Required as provided in Art. 52(3).
 basis:
 - source: Regulation (EU) 2023/1542 (Batteries)
   clause: Annex XIII, point 1(d); Art. 48(1); Art. 52(3)
   kind: regulation
   url: https://eur-lex.europa.eu/eli/reg/2023/1542/oj
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 2.0 of 15 August 2026"
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
   clause: data point 19
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en

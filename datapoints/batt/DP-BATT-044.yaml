@@ -1,12 +1,12 @@
 id: DP-BATT-044
-version: 1
+version: 2
 regime: BATT
 tier: regime
-name: Printable and downloadable instructions for use
+name: Waste prevention and management information
+term: information regarding the prevention and management of waste batteries
 description: >-
-  Clear and readable instructions for use in a format that can be printed, downloaded
-  and saved on an electronic device, so that they remain available at all times, also
-  when the battery breaks down.
+  Information on the prevention and management of waste batteries that Art. 74(1),
+  points (a) to (f) lists, for example on collection and on the role of end-users.
 granularity: battery model
 provided_by: >-
   economic operator that places the battery on the market (Art. 77(4)); after
@@ -14,34 +14,26 @@ provided_by: >-
   waste, the operator named in Art. 77(7)
 access: public
 access_notes: >-
-  The guidance places the data point among the publicly accessible information of
-  Annex XIII, point 1.
+  Art. 77(2), second subparagraph, point (a), with Annex XIII, point 1: accessible to
+  the general public.
 battery_applicability:
   ev:
-    status: not-to-be-filled
-    reason: on-hold
-    note: >-
-      The guidance sets the data point aside as of February 2027 until an amending act
-      is adopted.
+    status: mandatory
   lmt:
-    status: not-to-be-filled
-    reason: on-hold
-    note: >-
-      The guidance sets the data point aside as of February 2027 until an amending act
-      is adopted.
+    status: mandatory
   industrial:
-    status: not-to-be-filled
-    reason: on-hold
-    note: >-
-      The guidance sets the data point aside as of February 2027 until an amending act
-      is adopted.
+    status: mandatory
 basis:
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 2.0 of 15 August 2026"
+- source: Regulation (EU) 2023/1542 (Batteries)
+  clause: Annex XIII, point 1(s); Art. 74(1), points (a) to (f)
+  kind: regulation
+  url: https://eur-lex.europa.eu/eli/reg/2023/1542/oj
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
   clause: data point 44
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
-notes: >-
-  The guidance lists the data point as Annex XIII, point 1(t), pending the adoption of
-  an amending act. The Regulation as consolidated on 13 August 2026 has no point 1(t);
-  Annex XIII, point 1 ends with point (s). The data point therefore has no basis in
-  the Regulation yet.
+semantic_ids:
+- scheme: eu-dpp
+  id: https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#wasteBatteryPreventionManagementInfo
+  relation: same-as
+  source: European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0
