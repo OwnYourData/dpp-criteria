@@ -49,7 +49,7 @@ notes: ""
 | `requires_features` | Feature flags from the controlled list below. Empty means "applies to every service". |
 | `applies_if` | Passport criteria only. A list of JSON assertions (see `http`) on the fetched passport. If one does not hold, the result is `skipped`. |
 | `catalogue_ref` | Catalogue rows whose check this criterion carries. Several rows that lead to the same check share one criterion, so a check counts only once in "N of M". |
-| `check.type` | One of `http`, `tls`, `shacl`, `resolve`, `did`, `proof`, `links`, `html`, `element_ids`, `declaration`. Each type is implemented once in the runner; a pull request that needs a new type adds it to the runner in the same PR. A check accepts only the fields listed for its type below; any other key, including a misspelt one, is a schema error. |
+| `check.type` | One of `http`, `tls`, `shacl`, `resolve`, `did`, `proof`, `links`, `html`, `element_ids`, `json_schema`, `declaration`. Each type is implemented once in the runner; a pull request that needs a new type adds it to the runner in the same PR. A check accepts only the fields listed for its type below; any other key, including a misspelt one, is a schema error. |
 
 ### Placeholders in checks
 
@@ -352,6 +352,36 @@ Where placeholders are substituted, and how:
   Result: `failed` on a violation, otherwise `warning` if there is a warning,
   otherwise `passed`. Whether the elements follow the data model is a matter
   of `shacl` (DPP-INT-005).
+- **json_schema** — the passport fetched via `{productId}` against JSON Schemas
+  (draft 2020-12) of a third-party artifact set. `artifacts` names the set by
+  its id in `artifacts/` (see "Artifact sets"); the runner provides its files
+  unchanged and resolves `$ref` only within the set.
+  - `serialization: compressed` — the schemas describe the compressed
+    serialization of EN 18223 (5.2). A passport in the expanded full
+    serialization (an `elements` array at the top level, Annex A) is `skipped`
+    (`not_evaluated`).
+  - `content_specification` — the passport must list this value in
+    `contentSpecificationIds`; otherwise the criterion is `skipped`
+    (`not_evaluated`), for example for another version of the same
+    specification. Which passports a criterion concerns at all is said by
+    `applies_if`.
+  - `schemas` — the `$id`s of the schemas the passport is validated against.
+    An entry with `if_content_specification` applies only if the passport also
+    lists that value. A schema that is not part of the artifact set makes the
+    criterion `skipped` (`not_evaluated`).
+  - `exclude_findings_of` — `$id`s of schemas, for example a core schema that
+    the applied schemas include, whose findings this criterion does not report
+    because other criteria check those attributes.
+  - `vocabularies: true` — every string value of the passport that is an IRI
+    `<scheme>#<name>` of a SKOS concept scheme of the artifact set must be a
+    concept of that scheme. An IRI of the publisher's vocabularies whose
+    scheme the set does not contain gives a warning.
+
+  Finding: every error of a schema, with the JSON Pointer of the value and,
+  where the schema names one, the publisher's message code; the alternatives
+  of an `anyOf` or `oneOf` are reported as one finding. Result: `failed` if
+  there is an error or a value that is not a concept of its scheme, otherwise
+  `warning` if there is a warning, otherwise `passed`.
 - **declaration** — for `self-declared`: the service file must contain an entry
   under `declarations` with this criterion's ID, a `statement` and an
   `evidence` URL. The runner only checks presence and that the URL answers.
@@ -509,7 +539,7 @@ exactly one code:
 | `needs_credentials` | The check needs test credentials the runner does not have. | `method: automated-auth`; a step with `auth: token` |
 | `not_sent` | A read-only run (see below) does not send a step of the check. | a step with `POST` or `PATCH` |
 | `unreachable` | No TCP connection to the service (see "Requests and steps"). | name not resolvable, connection refused |
-| `not_evaluated` | The runner cannot evaluate the check as specified. | check type, or a part of a check, not implemented; self-declarations not evaluated; a placeholder without value; an unusable regular expression or JSONPath; a part the `tls` check cannot test; no shapes available; `html` with `markup_errors` and no Nu Html Checker; a criterion file that does not match the schema; an error in the runner |
+| `not_evaluated` | The runner cannot evaluate the check as specified. | check type, or a part of a check, not implemented; self-declarations not evaluated; a placeholder without value; an unusable regular expression or JSONPath; a part the `tls` check cannot test; no shapes available; `json_schema` with a passport in the expanded full serialization, without the required content specification, or with a schema or artifact set the runner does not have; `html` with `markup_errors` and no Nu Html Checker; a criterion file that does not match the schema; an error in the runner |
 
 `not_applicable` and `not_implemented` describe the service; `not_sent`,
 `needs_credentials`, `unreachable` and `not_evaluated` describe the run. The
@@ -542,6 +572,25 @@ holds for a JSONPath that is not valid RFC 9535 after substitution, that
 has a placeholder outside a string literal, or that is listed under
 `compare_with_resolved` and has a placeholder at all (see "Placeholders in
 checks").
+
+### Artifact sets
+
+`artifacts/<id>.yaml` describes a set of files from a third party that a check
+uses, today the JSON Schemas and vocabularies of `json_schema`
+(`schema/artifact.schema.json`). The repository holds only this description,
+never the files:
+
+- `name`, `version`, `publisher`, `published` and `licence` (SPDX identifier,
+  the licence's URL and, in `text`, where the runner fetches the licence text
+  and its SHA-256);
+- `archive`: the publication of the publisher and its SHA-256, if the files
+  come from an archive;
+- `source.url`: where the runner fetches the files, with `files` listing each
+  file's `path` in the set, its `source` below `source.url` and its SHA-256.
+
+A runner fetches the files when it is built, rejects every file whose SHA-256
+differs, and ships them unchanged together with the licence text and the
+description. A check names the set by its `id`.
 
 ### Controlled feature flags
 

@@ -136,7 +136,7 @@
     "check": {
       "type": "object",
       "required": ["type"],
-      "properties": { "type": { "enum": ["http", "tls", "shacl", "resolve", "did", "proof", "links", "html", "element_ids", "declaration"] } },
+      "properties": { "type": { "enum": ["http", "tls", "shacl", "resolve", "did", "proof", "links", "html", "element_ids", "json_schema", "declaration"] } },
       "allOf": [
         {
           "if": { "properties": { "type": { "const": "http" } } },
@@ -311,6 +311,40 @@
             "properties": {
               "type": true,
               "unique": { "enum": ["level", "passport"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "json_schema" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["artifacts", "serialization", "content_specification", "schemas"],
+            "properties": {
+              "type": true,
+              "artifacts": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9.]+)*$", "description": "id of an artifact set in artifacts/." },
+              "serialization": { "const": "compressed", "description": "The schemas describe the compressed serialization (EN 18223 5.2)." },
+              "content_specification": { "type": "string", "pattern": "^https://\\S+$", "description": "contentSpecificationId the passport has to name for the schemas to apply." },
+              "schemas": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["schema"],
+                  "properties": {
+                    "schema": { "type": "string", "pattern": "^https://\\S+$", "description": "$id of a JSON Schema of the artifact set." },
+                    "if_content_specification": { "type": "string", "pattern": "^https://\\S+$", "description": "The schema applies only if the passport also names this contentSpecificationId." }
+                  }
+                }
+              },
+              "exclude_findings_of": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "type": "string", "pattern": "^https://\\S+$" },
+                "description": "$ids of schemas whose findings this criterion does not report."
+              },
+              "vocabularies": { "type": "boolean", "description": "Values that are IRIs of a concept scheme of the artifact set must be concepts of that scheme." }
             }
           }
         },

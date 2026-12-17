@@ -1,0 +1,15 @@
+id: example-1.0.0
+name: Example artifacts
+version: 1.0.0
+publisher: Example publisher
+licence:
+  spdx: CC-BY-4.0
+  text:
+    url: https://example.org/licence.txt
+    sha256: 0a0b0c0d0e0f00000000000000000000000000000000000000000000000000ab
+source:
+  url: https://example.org/artifacts/
+files:
+- path: schemas/example.schema.json
+  source: example/schemas/example.schema.json
+  sha256: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz

@@ -20,12 +20,14 @@ jobs:
         run: check-jsonschema --schemafile schema/service.schema.json services/*.yaml
       - name: Data points
         run: check-jsonschema --schemafile schema/datapoint.schema.json datapoints/*/*.yaml
+      - name: Artifact sets
+        run: check-jsonschema --schemafile schema/artifact.schema.json artifacts/*.yaml
       - name: Schema test vectors
         run: sh scripts/test_schema.sh
       - name: File name matches id
         run: |
           fail=0
-          for f in criteria/*/*.yaml services/*.yaml datapoints/*/*.yaml; do
+          for f in criteria/*/*.yaml services/*.yaml datapoints/*/*.yaml artifacts/*.yaml; do
             id=$(grep -m1 '^id:' "$f" | awk '{print $2}')
             [ "$(basename "$f" .yaml)" = "$id" ] || { echo "::error file=$f::file name does not match id $id"; fail=1; }
           done

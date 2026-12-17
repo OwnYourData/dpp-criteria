@@ -1,0 +1,23 @@
+id: DPP-TST-156
+version: 1
+status: proposed
+title: Schema test vector
+statement: A test vector MUST validate as described in its file name.
+level: MUST
+basis:
+- source: EN 18216:2026
+  clause: '5'
+  kind: harmonised-standard
+target: passport
+method: automated
+check:
+  type: json_schema
+  artifacts: example-1.0.0
+  content_specification: https://example.org/spec/1.0.0
+  schemas:
+  - schema: https://example.org/spec/1.0.0/schemas/a.schema.json
+  - schema: https://example.org/spec/1.0.0/schemas/b.schema.json
+    if_content_specification: https://example.org/spec/sub/1.0.0
+  exclude_findings_of:
+  - https://example.org/core/1.0.0/schemas/core.schema.json
+  vocabularies: true

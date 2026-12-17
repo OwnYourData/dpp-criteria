@@ -1,5 +1,5 @@
 id: DPP-BAT-002
-version: 1
+version: 2
 status: proposed
 title: Battery passport exposes the public Annex XIII data
 statement: >-
@@ -15,13 +15,38 @@ target: passport
 method: automated
 requires_features: []
 applies_if:
-- path: $.contentSpecificationIds[?search(@, '[Bb]atter')]
+- path: $.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/product/batteries/[0-9]+[.][0-9]+[.][0-9]+')]
   exists: true
 check:
-  type: shacl
-  structure: DigitalProductPassportBattery
+  type: json_schema
+  artifacts: eu-dpp-1.0.0
+  serialization: compressed
+  content_specification: https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0
+  schemas:
+  - schema: https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0/schemas/pub-batteries.schema.json
+  - schema: https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0/subgroup/evb/schemas/pub-evb.schema.json
+    if_content_specification: https://repository.product-passport.ec.europa.eu/product/batteries/subgroup/evb/1.0.0
+  - schema: https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0/subgroup/ind/schemas/pub-ind.schema.json
+    if_content_specification: https://repository.product-passport.ec.europa.eu/product/batteries/subgroup/ind/1.0.0
+  - schema: https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0/subgroup/lmt/schemas/pub-lmt.schema.json
+    if_content_specification: https://repository.product-passport.ec.europa.eu/product/batteries/subgroup/lmt/1.0.0
+  exclude_findings_of:
+  - https://repository.product-passport.ec.europa.eu/core/1.0.0/schemas/core.schema.json
+  vocabularies: true
 catalogue_ref: DPP-BAT-002
 notes: >-
-  The SOyA structure DigitalProductPassportBattery takes its shapes from the
-  OpenEPCIS validator resources (Apache 2.0). The rule that recognises a battery
-  passport is fixed together with the linter.
+  Checked with the JSON Schemas of the public view (pub) in the Semantic Data
+  Artifacts 1.0.0 of the EU DPP registry (European Commission, 30 October 2026;
+  artifacts/eu-dpp-1.0.0.yaml): the schema for batteries and, if the passport
+  names the content specification of a subgroup (electric vehicle, industrial,
+  light means of transport), the schema of that subgroup. Values that are
+  concepts of the vocabularies of the release, such as the battery category or
+  the chemistry, must be concepts of the vocabulary they name. The header of the
+  core schema is not reported here; DPP-DAT-014 and the other header criteria
+  check it. The schemas describe the compressed serialization of EN 18223 (5.2);
+  a passport in the expanded full serialization (Annex A, an elements array) is
+  not evaluated. A battery passport that names no content specification of the
+  EU registry is not rated; one that names another version than 1.0.0 is not
+  evaluated. The artifacts are licensed under EUPL 1.2. This repository holds no
+  copy of them: the runner fetches the files unchanged when it is built and
+  checks them against their SHA-256.

@@ -1,0 +1,84 @@
+id: eu-dpp-1.0.0
+name: DPP Registry – Semantic Data Artifacts
+version: 1.0.0
+publisher: European Commission
+published: 2026-10-30
+licence:
+  spdx: EUPL-1.2
+  url: https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12
+  text:
+    url: https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/EUPL-1.2.txt
+    sha256: 57fb42fbcd0b037ce528ed8f72f1ec095d67bc6825ecf1448ff39be1fe68a4b4
+archive:
+  url: https://single-market-economy.ec.europa.eu/document/download/5fad8a3a-9c18-486d-be02-01eb540e91e8_en?filename=DPP%20Registry%20%E2%80%93%20Semantic%20Data%20Artifacts.zip
+  sha256: 46b753cdcdf11d3dba9d045c2c8410eabe41125c741e5240499c0ca0fccd2ddd
+source:
+  repository: https://github.com/openepcis/validator-resources-openepcis
+  commit: 16cc610dd79b966cfcfc629221915be65c24aee6
+  url: https://raw.githubusercontent.com/openepcis/validator-resources-openepcis/16cc610dd79b966cfcfc629221915be65c24aee6/
+notes: >-
+  The archive of the European Commission is not served to automated clients,
+  so the files are fetched unchanged from the OpenEPCIS validator resources,
+  which carry the JSON Schemas of the archive byte for byte according to their
+  README. The SKOS
+  vocabularies are fetched as the single file into which OpenEPCIS merges the
+  17 vocabularies of the archive, with their triples unchanged. Each file is
+  checked against its SHA-256 below before it is used.
+files:
+- path: core/1.0.0/schemas/common.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/core/1.0.0/schemas/common.schema.json
+  sha256: e15afb07991fb8885773d7e02911542c16f5df5d8b47034f5a59ca9663b5c426
+- path: core/1.0.0/schemas/core.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/core/1.0.0/schemas/core.schema.json
+  sha256: c49b96ab015e307831fbc34a0c0f2962c5e9b5d88c65020a6368b8dbd24f1e7a
+- path: product/batteries/1.0.0/schemas/pub-batteries.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/1.0.0/schemas/pub-batteries.schema.json
+  sha256: 71fa0caf83338c50fec9076ddd3a8f5cef605a257fd862116fc48206043deafd
+- path: product/batteries/1.0.0/schemas/res1-batteries.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/1.0.0/schemas/res1-batteries.schema.json
+  sha256: 92fed13d04cbfdd61c0202f900aa554402a6f2751f270fc35a5edba58e83a301
+- path: product/batteries/1.0.0/schemas/res2-batteries.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/1.0.0/schemas/res2-batteries.schema.json
+  sha256: d812f73928454e90ca1f533897dbe38146802067fd94a9f74e2d8f6660e6e434
+- path: product/batteries/1.0.0/schemas/res3-batteries.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/1.0.0/schemas/res3-batteries.schema.json
+  sha256: e589b2135f8615674034e3e262bc3110e6b2a26052078792e71bed88f19b5548
+- path: product/batteries/subgroup/evb/1.0.0/schemas/pub-evb.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/evb/1.0.0/schemas/pub-evb.schema.json
+  sha256: 5f93d99684324d24170ab47c02262098dea547ee88d9c30cc21afd1bb9e7a181
+- path: product/batteries/subgroup/evb/1.0.0/schemas/res1-evb.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/evb/1.0.0/schemas/res1-evb.schema.json
+  sha256: b0741ff42c356156d15492bac31264acc785e3ece14722f8d7614a424e3395bd
+- path: product/batteries/subgroup/evb/1.0.0/schemas/res2-evb.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/evb/1.0.0/schemas/res2-evb.schema.json
+  sha256: f30d03f6ea108387133bc635b59826914992718aabb5b97ed9b80f69f940739c
+- path: product/batteries/subgroup/evb/1.0.0/schemas/res3-evb.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/evb/1.0.0/schemas/res3-evb.schema.json
+  sha256: ee3ca7d884cfbc9c767fb6b8c9f14b48d62ae7626ee4ed380dd160feb30d6517
+- path: product/batteries/subgroup/ind/1.0.0/schemas/pub-ind.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/ind/1.0.0/schemas/pub-ind.schema.json
+  sha256: 276ded42b9894b5f9f2188b18257bfa90a1359494e0bf731a8886485484a4387
+- path: product/batteries/subgroup/ind/1.0.0/schemas/res1-ind.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/ind/1.0.0/schemas/res1-ind.schema.json
+  sha256: 3725a8ce0aa798ee869a1d6899c05a7fb9cdec9c531c9fd753fe054de09ba4b7
+- path: product/batteries/subgroup/ind/1.0.0/schemas/res2-ind.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/ind/1.0.0/schemas/res2-ind.schema.json
+  sha256: 5ab26719d64b3182b5012fb62499c9afadf38b7c9502456cbeb029b2b9796376
+- path: product/batteries/subgroup/ind/1.0.0/schemas/res3-ind.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/ind/1.0.0/schemas/res3-ind.schema.json
+  sha256: ba42c7b75c69140d935ccdb1d5c9a0ca539282101dc79a84c2643128562c4475
+- path: product/batteries/subgroup/lmt/1.0.0/schemas/pub-lmt.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/lmt/1.0.0/schemas/pub-lmt.schema.json
+  sha256: 47bd46c2493fbf3125221067966f3dea636ad846ab63b1764bd9efee8334d6c9
+- path: product/batteries/subgroup/lmt/1.0.0/schemas/res1-lmt.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/lmt/1.0.0/schemas/res1-lmt.schema.json
+  sha256: 8656e30e6291874606d7bd0c601f9591b10988bf20a4df5523c5877ea8fe3b7a
+- path: product/batteries/subgroup/lmt/1.0.0/schemas/res2-lmt.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/lmt/1.0.0/schemas/res2-lmt.schema.json
+  sha256: 1252c2be71ee5b51edb574ad2392972dc18e3f26f019c903f7e779ae7b5878dd
+- path: product/batteries/subgroup/lmt/1.0.0/schemas/res3-lmt.schema.json
+  source: json-resources/artifacts/eu-dpp-1.0.0/product/batteries/subgroup/lmt/1.0.0/schemas/res3-lmt.schema.json
+  sha256: 2d48d00b0b90968a1602d395f83363e801ffc21f3d7d85dcd0e42b927ca45b2d
+- path: vocabularies/eu-dpp.ttl
+  source: resources/artifacts/eu-dpp-1.0.0/background/eu-dpp.ttl
+  sha256: 3dbca8d59990933f78900265141883d785b334972cfa8bec674414e22de27592
