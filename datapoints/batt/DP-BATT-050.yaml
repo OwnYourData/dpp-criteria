@@ -1,12 +1,14 @@
 id: DP-BATT-050
-version: 1
+version: 2
 regime: BATT
 tier: regime
 name: Results of test reports
 term: results of test reports proving compliance
 description: >-
   Results of the test reports that prove compliance with the requirements of the
-  Regulation and of the delegated and implementing acts adopted under it.
+  Regulation and of the delegated and implementing acts adopted under it. They are
+  provided as web links to the documents, together with the data to check their
+  integrity.
 granularity: battery model
 provided_by: >-
   economic operator that places the battery on the market (Art. 77(4)); after
@@ -28,7 +30,12 @@ basis:
   clause: Annex XIII, point 3
   kind: regulation
   url: https://eur-lex.europa.eu/eli/reg/2023/1542/oj
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 2.0 of 15 August 2026"
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
   clause: data point 50
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
+semantic_ids:
+- scheme: eu-dpp
+  id: https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#complianceTestReportResults
+  relation: same-as
+  source: European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0

@@ -298,10 +298,11 @@
       ],
       "properties": {
         "scheme": {
-          "description": "Dictionary that issues the identifier. idta-cds: concept descriptions published by the IDTA in its submodel templates (https://admin-shell.io/idta/... or urn:samm:io.admin-shell.idta...). iec-cdd: IRDI of the IEC Common Data Dictionary (IEC 61360). eclass: reserved; not accepted until publishing ECLASS identifiers in this repository is cleared.",
+          "description": "Dictionary that issues the identifier. idta-cds: concept descriptions published by the IDTA in its submodel templates (https://admin-shell.io/idta/... or urn:samm:io.admin-shell.idta...). iec-cdd: IRDI of the IEC Common Data Dictionary (IEC 61360). eu-dpp: concepts of the vocabularies in the EU DPP registry's Semantic Data Artifacts (https://repository.product-passport.ec.europa.eu/.../vocabs/...#concept). eclass: reserved; not accepted until publishing ECLASS identifiers in this repository is cleared.",
           "enum": [
             "idta-cds",
             "iec-cdd",
+            "eu-dpp",
             "eclass"
           ]
         },
@@ -310,10 +311,11 @@
           "minLength": 1
         },
         "relation": {
-          "description": "same-as: the identifier denotes the same information as the data point. is-case-of: the source declares the concept of the data point a case of the concept the identifier denotes (isCaseOf of a concept description in the Asset Administration Shell); that concept can be more general or the same concept in another dictionary or model.",
+          "description": "same-as: the identifier denotes the same information as the data point. is-case-of: the source declares the concept of the data point a case of the concept the identifier denotes (isCaseOf of a concept description in the Asset Administration Shell); that concept can be more general or the same concept in another dictionary or model. has-part: the identifier denotes a part of the information of the data point.",
           "enum": [
             "same-as",
-            "is-case-of"
+            "is-case-of",
+            "has-part"
           ]
         },
         "source": {
@@ -357,6 +359,25 @@
             "properties": {
               "id": {
                 "pattern": "^0112/2///[0-9A-Za-z_]+#[A-Z]{3}[0-9]{3}(#[0-9]{3})?$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scheme": {
+                "const": "eu-dpp"
+              }
+            },
+            "required": [
+              "scheme"
+            ]
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^https://repository\\.product-passport\\.ec\\.europa\\.eu/([a-z0-9-]+/)+vocabs/[a-z0-9-]+#[A-Za-z][A-Za-z0-9]*$"
               }
             }
           }

@@ -18,11 +18,10 @@ source:
   url: https://raw.githubusercontent.com/openepcis/validator-resources-openepcis/16cc610dd79b966cfcfc629221915be65c24aee6/
 notes: >-
   The archive of the European Commission is not served to automated clients,
-  so the files are fetched unchanged from the OpenEPCIS validator resources,
-  which carry the JSON Schemas of the archive byte for byte according to their
-  README. The SKOS
-  vocabularies are fetched as the single file into which OpenEPCIS merges the
-  17 vocabularies of the archive, with their triples unchanged. Each file is
+  so the files are fetched unchanged from the OpenEPCIS validator resources.
+  Compared against the archive with the SHA-256 above, the 18 JSON Schemas are
+  byte for byte the same, and the single file into which OpenEPCIS merges the
+  17 SKOS vocabularies of the archive holds exactly their triples. Each file is
   checked against its SHA-256 below before it is used.
 files:
 - path: core/1.0.0/schemas/common.schema.json

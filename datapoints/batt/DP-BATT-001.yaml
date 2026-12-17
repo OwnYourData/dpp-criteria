@@ -1,5 +1,5 @@
 id: DP-BATT-001
-version: 1
+version: 2
 regime: BATT
 tier: regime
 name: Unique battery identifier
@@ -30,7 +30,7 @@ basis:
   clause: Art. 77(3), first subparagraph
   kind: regulation
   url: https://eur-lex.europa.eu/eli/reg/2023/1542/oj
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 2.0 of 15 August 2026"
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
   clause: data point 1
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
@@ -55,3 +55,7 @@ semantic_ids:
   id: 0112/2///61987#ABN590#002
   relation: is-case-of
   source: IDTA 02099-1 Digital Product Passport – Part 1 Metadata, version 1.0 (May 2026), submodel template 1.0.2
+- scheme: eu-dpp
+  id: https://repository.product-passport.ec.europa.eu/core/vocabs/core-vocabulary#uniqueProductIdentifier
+  relation: same-as
+  source: European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), core vocabulary 1.0.0

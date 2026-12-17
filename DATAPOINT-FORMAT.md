@@ -68,7 +68,7 @@ The data points of the regime `BATT` cover the battery passport, which LMT
 batteries, industrial batteries with a capacity greater than 2 kWh and electric
 vehicle batteries need from 18 February 2027 (Regulation (EU) 2023/1542,
 Art. 77(1)). They follow the European Commission's
-[Guidance Document: Digital Batteries Passport – data points by category, version 2.0 of 15 August 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en)
+[Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en)
 (© European Union, 2026, reused under CC BY 4.0): `DP-BATT-001` to `DP-BATT-071`
 carry the numbers of the guidance, and each file names the guidance data point
 in `basis` with `kind: guidance`, next to the clause of the Regulation. Names
@@ -79,7 +79,7 @@ Clauses refer to the Regulation as consolidated on 13 August 2026
 (CELEX 02023R1542-20260813), which includes the corrigendum to Annex XIII,
 point 1(q). A data point that the guidance lists but the Regulation does not
 contain has only the guidance in `basis` and says so in `notes`
-(`DP-BATT-044`).
+(`DP-BATT-045`).
 
 - `access`: Annex XIII point 1 and Art. 77(3) are `public`; Annex XIII points 2,
   3 and 4 are `restricted` (Art. 77(2)), and `access_notes` names who may access
@@ -132,9 +132,9 @@ semantic_ids:
 
 | Field | Rule |
 |---|---|
-| `scheme` | `idta-cds`: identifiers the Industrial Digital Twin Association (IDTA) publishes in its submodel templates, of the form `https://admin-shell.io/idta/…` or `urn:samm:io.admin-shell.idta.…`. `iec-cdd`: IRDI of the IEC Common Data Dictionary (IEC 61360), of the form `0112/2///…`. `eclass` is reserved: the schema rejects it until it is cleared whether ECLASS identifiers may be published in this repository. |
+| `scheme` | `idta-cds`: identifiers the Industrial Digital Twin Association (IDTA) publishes in its submodel templates, of the form `https://admin-shell.io/idta/…` or `urn:samm:io.admin-shell.idta.…`. `iec-cdd`: IRDI of the IEC Common Data Dictionary (IEC 61360), of the form `0112/2///…`. `eu-dpp`: concepts of the SKOS vocabularies in the EU DPP registry's Semantic Data Artifacts, of the form `https://repository.product-passport.ec.europa.eu/…/vocabs/<vocabulary>#<concept>`; the artifact set is described in [`artifacts/eu-dpp-1.0.0.yaml`](artifacts/eu-dpp-1.0.0.yaml). `eclass` is reserved: the schema rejects it until it is cleared whether ECLASS identifiers may be published in this repository. |
 | `id` | The identifier exactly as published. Only the identifier: no names, definitions or other content of the dictionary. |
-| `relation` | `same-as`: the identifier denotes the same information as the data point. `is-case-of`: the source declares the concept of the data point a case of the concept the identifier denotes (`isCaseOf` of an AAS concept description); that concept can be more general, or the same concept in another dictionary or model. |
+| `relation` | `same-as`: the identifier denotes the same information as the data point. `is-case-of`: the source declares the concept of the data point a case of the concept the identifier denotes (`isCaseOf` of an AAS concept description); that concept can be more general, or the same concept in another dictionary or model. `has-part`: the identifier denotes a part of the information of the data point, for example one of two values the data point combines. |
 | `source` | Document and version that tie the identifier to the data point. |
 
 An identifier is only listed when a published document ties it to the data
@@ -142,7 +142,9 @@ point: the document cites the clause of the legal act given in `basis`, or it
 defines the concept as the EN 18223 attribute given in `en18223_attribute`. A
 similar name is not enough. Where that document declares the concept a case of
 further concepts (`isCaseOf`), these are listed with `is-case-of` and the same
-`source`.
+`source`. For `eu-dpp`, the tie is the clause of the Regulation that the scope
+note of the concept names, or, for a concept of the passport header, the
+reference to EN 18223 together with the attribute name.
 
 Adding or correcting `semantic_ids` does not change the meaning of a data point
 and does not bump its `version`.
@@ -151,6 +153,12 @@ and does not bump its `version`.
 
 Data point IDs are independent of criterion IDs. A data point keeps its ID when
 its wording changes; if its meaning changes, its `version` is bumped.
+
+The battery data points are the one exception to "never reused": the number of
+a `DP-BATT` ID is the number of the data point in the guidance named above.
+When a new version of the guidance splits, merges or renumbers data points, the
+IDs follow it and every affected data point gets a new `version`. A reference
+to a `DP-BATT` ID should therefore name its `version`.
 
 After changing a data point, run `python3 scripts/render_datapoints_md.py`
 (needs `pip install pyyaml`) and commit the updated `datapoints/README.md`; CI

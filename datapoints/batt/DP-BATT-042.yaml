@@ -1,11 +1,11 @@
 id: DP-BATT-042
-version: 1
+version: 2
 regime: BATT
 tier: regime
-name: EU declaration of conformity
-term: EU declaration of conformity
+name: Cadmium or lead symbol
+term: marking requirements
 description: >-
-  The EU declaration of conformity of the battery.
+  The marking with the chemical symbol for cadmium or lead.
 granularity: battery model
 provided_by: >-
   economic operator that places the battery on the market (Art. 77(4)); after
@@ -17,17 +17,28 @@ access_notes: >-
   the general public.
 battery_applicability:
   ev:
-    status: mandatory
+    status: if-applicable
+    note: >-
+      Where the battery has to bear the chemical symbol Cd or Pb.
   lmt:
-    status: mandatory
+    status: if-applicable
+    note: >-
+      Where the battery has to bear the chemical symbol Cd or Pb.
   industrial:
-    status: mandatory
+    status: if-applicable
+    note: >-
+      Where the battery has to bear the chemical symbol Cd or Pb.
 basis:
 - source: Regulation (EU) 2023/1542 (Batteries)
-  clause: Annex XIII, point 1(r); Art. 18
+  clause: Annex XIII, point 1(q); Art. 13(5)
   kind: regulation
   url: https://eur-lex.europa.eu/eli/reg/2023/1542/oj
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 2.0 of 15 August 2026"
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
   clause: data point 42
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
+semantic_ids:
+- scheme: eu-dpp
+  id: https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#chemicalSymbol
+  relation: same-as
+  source: European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0
