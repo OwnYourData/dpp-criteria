@@ -7,13 +7,15 @@ operator:
   country: AT
 entry:
   source: operator
-  as_of: 2026-12-16
+  as_of: 2026-12-18
 licence:
   text: not stated
   spdx: []
 example_passports:
   - product_id: https://agentport.v2c2.at/p/EVP75-2026-000123
     label: battery passport, demonstration based on the EU battery passport guidance
+  - product_id: https://agentport.v2c2.at/p/EUREG-IND-2026-DEMO-A
+    label: industrial battery passport in the flat form of the EU registry's Semantic Data Artifacts 1.0.0, invented data
 check:
   mode: full-daily
 contact: office@v2c2.at
@@ -23,8 +25,9 @@ test_data:
   productId: https://agentport.v2c2.at/p/EVP75-2026-000123
   dppId: https://agentport.v2c2.at/dpp/dpp-eu-guidance-demo-ev-001
 credentials: none
-consent: Written consent of the operator to OwnYourData of 29 October 2026 to list the service and check it every day.
+consent: Written consent of the operator to OwnYourData of 29 October 2026 to list the service and check it every day, and of 18 December 2026 to list the second example passport.
 notes: >-
-  Demonstration passport of an electric vehicle battery, based on the EU
-  battery passport guidance.
+  Demonstration passports of an electric vehicle battery, based on the EU
+  battery passport guidance, and of an industrial battery in the flat form of
+  the EU registry's Semantic Data Artifacts 1.0.0, with invented data.
 listed_since: 2026-10-29
