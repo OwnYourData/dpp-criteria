@@ -21,12 +21,12 @@ and datapoints/README.md
     paraphrase EU legal acts and cite the clauses they rest on; no text of
     the acts is reproduced.
 
-datapoints/batt/ (DP-BATT-001 to DP-BATT-071) and the section on the
+datapoints/batt/ (DP-BATT-001 to DP-BATT-072) and the section on the
 Batteries Regulation in datapoints/README.md, which is generated from them
     Creative Commons Attribution 4.0 International (CC BY 4.0),
     https://creativecommons.org/licenses/by/4.0/
     Source: European Commission, Guidance Document: Digital Batteries
-    Passport – data points by category, version 4 of 19 November 2026,
+    Passport – data points by category, version 5 of 23 December 2026,
     © European Union, 2026,
     https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
     Changes: the numbering and the data points of the guidance are taken
@@ -57,9 +57,9 @@ Entries under `semantic_ids` with `scheme: iec-cdd`
 
 Entries under `semantic_ids` with `scheme: eu-dpp`
     IRIs of concepts of the SKOS vocabularies in the European Commission's
-    DPP Registry - Semantic Data Artifacts 1.0.0, © European Union, 2026,
-    European Union Public Licence 1.2 (EUPL-1.2),
-    https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12
+    DPP Registry - Semantic Data Artifacts 2.0.0, © European Union, 2026,
+    Creative Commons Attribution 4.0 International (CC BY 4.0),
+    https://creativecommons.org/licenses/by/4.0/
     Only the identifiers are given; no labels, definitions, notes or other
     content of the vocabularies, and no file of the artifact set, is in this
     repository. The relations same-as and has-part are our own reading of
@@ -71,6 +71,7 @@ Not in this repository
 No text of licensed standards (EN, ISO, IEC) is reproduced; criteria
 paraphrase their sources and cite the clauses. No ECLASS content is
 included; the schema rejects the scheme `eclass` until its use is cleared.
-No file of the Semantic Data Artifacts of the EU DPP registry (EUPL 1.2) is
-included; artifacts/eu-dpp-1.0.0.yaml names them, and the runner fetches
-them unchanged.
+No file of the Semantic Data Artifacts of the EU DPP registry is included,
+neither of release 1.0.0 (EUPL 1.2) nor of release 2.0.0 (CC BY 4.0);
+artifacts/eu-dpp-1.0.0.yaml and artifacts/eu-dpp-2.0.0.yaml name them, and
+the runner fetches them unchanged.

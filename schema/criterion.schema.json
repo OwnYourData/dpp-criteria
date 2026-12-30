@@ -136,7 +136,7 @@
     "check": {
       "type": "object",
       "required": ["type"],
-      "properties": { "type": { "enum": ["http", "tls", "shacl", "resolve", "did", "proof", "links", "html", "element_ids", "json_schema", "declaration"] } },
+      "properties": { "type": { "enum": ["http", "tls", "shacl", "resolve", "did", "proof", "links", "html", "element_ids", "json_schema", "registry", "declaration"] } },
       "allOf": [
         {
           "if": { "properties": { "type": { "const": "http" } } },
@@ -318,34 +318,93 @@
           "if": { "properties": { "type": { "const": "json_schema" } } },
           "then": {
             "additionalProperties": false,
-            "required": ["artifacts", "serialization", "content_specification", "schemas"],
+            "required": ["serialization", "releases"],
             "properties": {
               "type": true,
-              "artifacts": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9.]+)*$", "description": "id of an artifact set in artifacts/." },
               "serialization": { "const": "compressed", "description": "The schemas describe the compressed serialization (EN 18223 5.2)." },
-              "content_specification": { "type": "string", "pattern": "^https://\\S+$", "description": "contentSpecificationId the passport has to name for the schemas to apply." },
-              "schemas": {
+              "releases": {
                 "type": "array",
                 "minItems": 1,
+                "description": "One entry per release of the artifacts; a passport is validated against the release whose content_specification it names.",
                 "items": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["schema"],
+                  "required": ["artifacts", "content_specification", "schemas"],
                   "properties": {
-                    "schema": { "type": "string", "pattern": "^https://\\S+$", "description": "$id of a JSON Schema of the artifact set." },
-                    "if_content_specification": { "type": "string", "pattern": "^https://\\S+$", "description": "The schema applies only if the passport also names this contentSpecificationId." }
+                    "artifacts": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9.]+)*$", "description": "id of an artifact set in artifacts/." },
+                    "content_specification": { "type": "string", "pattern": "^https://\\S+$", "description": "contentSpecificationId the passport has to name for the schemas of this release to apply." },
+                    "schemas": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["schema"],
+                        "properties": {
+                          "schema": { "type": "string", "pattern": "^https://\\S+$", "description": "$id of a JSON Schema of the artifact set." },
+                          "if_content_specification": { "type": "string", "pattern": "^https://\\S+$", "description": "The schema applies only if the passport also names this contentSpecificationId." }
+                        }
+                      }
+                    },
+                    "exclude_findings_of": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": { "type": "string", "pattern": "^https://\\S+$" },
+                      "description": "$ids of schemas whose findings this criterion does not report."
+                    },
+                    "vocabularies": { "type": "boolean", "description": "Values that are IRIs of a concept scheme of the artifact set must be concepts of that scheme." },
+                    "codes": {
+                      "type": "array",
+                      "minItems": 1,
+                      "description": "Values that are codes of a controlled vocabulary of the artifact set: each value at path must be the skos:notation of a concept of the vocabulary.",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["path", "vocabulary"],
+                        "properties": {
+                          "path": { "type": "string", "pattern": "^\\$", "description": "RFC 9535 JSONPath of the values." },
+                          "vocabulary": { "type": "string", "pattern": "^https://\\S+$", "description": "IRI of the SKOS concept scheme." },
+                          "code": { "type": "string", "minLength": 1, "description": "Message code of the publisher for a value that is not a code of the vocabulary." }
+                        }
+                      }
+                    }
                   }
                 }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "registry" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["rule"],
+            "properties": {
+              "type": true,
+              "rule": {
+                "enum": ["content_specifications", "redirects", "size", "default_representation", "product_identifier"],
+                "description": "Which requirement of the EU DPP registry on retrieving a passport is checked."
               },
-              "exclude_findings_of": {
+              "artifacts": {
                 "type": "array",
                 "minItems": 1,
                 "uniqueItems": true,
-                "items": { "type": "string", "pattern": "^https://\\S+$" },
-                "description": "$ids of schemas whose findings this criterion does not report."
+                "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9.]+)*$" },
+                "description": "content_specifications: ids of the artifact sets whose release manifests say which content specifications exist and when they are valid."
               },
-              "vocabularies": { "type": "boolean", "description": "Values that are IRIs of a concept scheme of the artifact set must be concepts of that scheme." }
-            }
+              "max_redirects": { "type": "integer", "minimum": 0, "description": "redirects: the most redirects from the product identifier to the passport." },
+              "max_bytes": { "type": "integer", "minimum": 1, "description": "size: the largest response body, in bytes." },
+              "serialization": { "const": "compressed", "description": "default_representation: the serialization expected without a representation parameter." },
+              "path": { "type": "string", "pattern": "^\\$", "description": "product_identifier: JSONPath of the identifier in the passport." }
+            },
+            "allOf": [
+              { "if": { "properties": { "rule": { "const": "content_specifications" } } }, "then": { "required": ["artifacts"] } },
+              { "if": { "properties": { "rule": { "const": "redirects" } } }, "then": { "required": ["max_redirects"] } },
+              { "if": { "properties": { "rule": { "const": "size" } } }, "then": { "required": ["max_bytes"] } },
+              { "if": { "properties": { "rule": { "const": "default_representation" } } }, "then": { "required": ["serialization"] } },
+              { "if": { "properties": { "rule": { "const": "product_identifier" } } }, "then": { "required": ["path"] } }
+            ]
           }
         },
         {

@@ -1,5 +1,5 @@
 id: DP-BATT-045
-version: 2
+version: 3
 regime: BATT
 tier: regime
 name: Printable and downloadable instructions for use
@@ -36,7 +36,7 @@ battery_applicability:
       The guidance sets the data point aside as of 18 February 2027 until the pending
       amending act is adopted.
 basis:
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026"
   clause: data point 45
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en

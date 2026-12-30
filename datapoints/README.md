@@ -16,8 +16,8 @@ Where a published document ties a data point to concepts of open dictionaries, t
 | Toy Safety Regulation (EU) 2025/2509 | 2 | 1 | 18 | 0 | 21 |
 | Construction Products Regulation (EU) 2024/3110 | 71 | 0 | 5 | 3 | 79 |
 | Deforestation Regulation (EU) 2023/1115 | 0 | 0 | 0 | 2 | 2 |
-| Batteries Regulation (EU) 2023/1542 | 45 | 26 | 0 | 0 | 71 |
-| **All data points** | 131 | 28 | 61 | 9 | 229 |
+| Batteries Regulation (EU) 2023/1542 | 46 | 26 | 0 | 0 | 72 |
+| **All data points** | 132 | 28 | 61 | 9 | 230 |
 
 ## Contents
 
@@ -274,6 +274,7 @@ Where a published document ties a data point to concepts of open dictionaries, t
 | [DP-BATT-069](#dp-batt-069) | Negative events | restricted to named actors |
 | [DP-BATT-070](#dp-batt-070) | Operating environmental conditions | restricted to named actors |
 | [DP-BATT-071](#dp-batt-071) | State of charge | restricted to named actors |
+| [DP-BATT-072](#dp-batt-072) | Voluntary data | public |
 
 ## Ecodesign for Sustainable Products Regulation (EU) 2024/1781
 
@@ -3812,7 +3813,7 @@ Source: [eudr/DP-EUDR-002.yaml](eudr/DP-EUDR-002.yaml)
 
 ## Batteries Regulation (EU) 2023/1542
 
-Battery passports are required from 18 February 2027 for LMT batteries, industrial batteries with a capacity greater than 2 kWh and electric vehicle batteries (Art. 77(1)). The data points follow the numbering, the battery categories and the applicability of the European Commission's [Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en) (© European Union, 2026, CC BY 4.0); names and descriptions are paraphrased and the access and granularity entries are added from the Regulation. The guidance is not legally binding.
+Battery passports are required from 18 February 2027 for LMT batteries, industrial batteries with a capacity greater than 2 kWh and electric vehicle batteries (Art. 77(1)). The data points follow the numbering, the battery categories and the applicability of the European Commission's [Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en) (© European Union, 2026, CC BY 4.0); names and descriptions are paraphrased and the access and granularity entries are added from the Regulation. The guidance is not legally binding.
 
 ### Required by the product-specific regulation
 
@@ -3820,7 +3821,7 @@ Battery passports are required from 18 February 2027 for LMT batteries, industri
 
 **Unique battery identifier**
 
-EN 18223 attribute: `uniqueProductIdentifier` · access: public · version 2
+EN 18223 attribute: `uniqueProductIdentifier` · access: public · version 3
 
 Unique identifier that the economic operator placing the battery on the market attributes to the battery; the QR code on the battery links to it and gives access to the battery passport.
 
@@ -3841,7 +3842,7 @@ Unique identifier that the economic operator placing the battery on the market a
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Art. 77(3), first subparagraph (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 1 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 1 (guidance)
 
 **Semantic identifiers**
 
@@ -3853,9 +3854,9 @@ From IDTA 02099-1 Digital Product Passport – Part 1 Metadata, version 1.0 (May
 - is a case of IDTA `urn:samm:io.admin-shell.idta.digital_nameplate:3.0.0#uriOfTheProduct`
 - is a case of IEC CDD `0112/2///61987#ABN590#002`
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), core vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), core vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/core/vocabs/core-vocabulary#uniqueProductIdentifier`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/core/vocabs/core-vocabulary#uniqueProductIdentifier`
 
 Source: [batt/DP-BATT-001.yaml](batt/DP-BATT-001.yaml)
 
@@ -3863,7 +3864,7 @@ Source: [batt/DP-BATT-001.yaml](batt/DP-BATT-001.yaml)
 
 **Economic operator responsible for the battery passport**
 
-access: public · version 2
+access: public · version 3
 
 Identity of the economic operator that registers the battery passport or is responsible for it, that is, for keeping its information accurate, complete and up to date.
 
@@ -3884,13 +3885,13 @@ Identity of the economic operator that registers the battery passport or is resp
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Art. 77(3), first subparagraph; Art. 77(4) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 2 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 2 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#registrantIdentity`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#registrantIdentity`
 
 Source: [batt/DP-BATT-002.yaml](batt/DP-BATT-002.yaml)
 
@@ -3898,7 +3899,7 @@ Source: [batt/DP-BATT-002.yaml](batt/DP-BATT-002.yaml)
 
 **Manufacturer name**
 
-access: public · version 2
+access: public · version 3
 
 Name, registered trade name or registered trade mark of the manufacturer.
 
@@ -3919,13 +3920,13 @@ Name, registered trade name or registered trade mark of the manufacturer.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 1; Art. 38(7) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 3 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 3 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#manufacturerIdentification`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#manufacturerIdentification`
 
 Source: [batt/DP-BATT-003.yaml](batt/DP-BATT-003.yaml)
 
@@ -3933,7 +3934,7 @@ Source: [batt/DP-BATT-003.yaml](batt/DP-BATT-003.yaml)
 
 **Manufacturer postal address**
 
-access: public · version 2
+access: public · version 3
 
 Postal address of the manufacturer, naming a single point at which it can be contacted.
 
@@ -3954,13 +3955,13 @@ Postal address of the manufacturer, naming a single point at which it can be con
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 1; Art. 38(7) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 4 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 4 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#manufacturerPostalAddress`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#manufacturerPostalAddress`
 
 Source: [batt/DP-BATT-004.yaml](batt/DP-BATT-004.yaml)
 
@@ -3968,7 +3969,7 @@ Source: [batt/DP-BATT-004.yaml](batt/DP-BATT-004.yaml)
 
 **Manufacturer web address and e-mail**
 
-access: public · version 2
+access: public · version 3
 
 Web address and e-mail address of the manufacturer, where available.
 
@@ -3989,13 +3990,13 @@ Web address and e-mail address of the manufacturer, where available.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 1; Art. 38(7) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 5 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 5 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#manufacturerContactDetails`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#manufacturerContactDetails`
 
 Source: [batt/DP-BATT-005.yaml](batt/DP-BATT-005.yaml)
 
@@ -4003,7 +4004,7 @@ Source: [batt/DP-BATT-005.yaml](batt/DP-BATT-005.yaml)
 
 **Battery category**
 
-access: public · version 2
+access: public · version 3
 
 Category of the battery as defined in Art. 3 of the Regulation.
 
@@ -4024,13 +4025,13 @@ Category of the battery as defined in Art. 3 of the Regulation.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 2; Art. 38(6) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 6 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 6 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#batteryCategory`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#batteryCategory`
 
 Source: [batt/DP-BATT-006.yaml](batt/DP-BATT-006.yaml)
 
@@ -4038,7 +4039,7 @@ Source: [batt/DP-BATT-006.yaml](batt/DP-BATT-006.yaml)
 
 **Battery identification**
 
-access: public · version 2
+access: public · version 3
 
 Model identification and batch or serial number, product number or another element that allows the battery to be identified.
 
@@ -4059,13 +4060,13 @@ Model identification and batch or serial number, product number or another eleme
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 2; Art. 38(6) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 7 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 7 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#batteryIdentification`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#batteryIdentification`
 
 Source: [batt/DP-BATT-007.yaml](batt/DP-BATT-007.yaml)
 
@@ -4073,7 +4074,7 @@ Source: [batt/DP-BATT-007.yaml](batt/DP-BATT-007.yaml)
 
 **Place of manufacture**
 
-access: public · version 2
+access: public · version 3
 
 Geographical location of the plant where the battery was manufactured, given as locality, region and country or jurisdiction.
 
@@ -4094,13 +4095,13 @@ Geographical location of the plant where the battery was manufactured, given as 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 3 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 8 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 8 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#manufacturingPlace`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#manufacturingPlace`
 
 Source: [batt/DP-BATT-008.yaml](batt/DP-BATT-008.yaml)
 
@@ -4108,7 +4109,7 @@ Source: [batt/DP-BATT-008.yaml](batt/DP-BATT-008.yaml)
 
 **Date of manufacture**
 
-access: public · version 2
+access: public · version 3
 
 Month and year of manufacture.
 
@@ -4129,13 +4130,13 @@ Month and year of manufacture.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 4 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 9 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 9 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#manufacturingDate`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#manufacturingDate`
 
 Source: [batt/DP-BATT-009.yaml](batt/DP-BATT-009.yaml)
 
@@ -4143,7 +4144,7 @@ Source: [batt/DP-BATT-009.yaml](batt/DP-BATT-009.yaml)
 
 **Weight**
 
-access: public · version 2
+access: public · version 3
 
 Weight of the battery.
 
@@ -4164,13 +4165,13 @@ Weight of the battery.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 5 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 10 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 10 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#batteryWeight`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#batteryWeight`
 
 Source: [batt/DP-BATT-010.yaml](batt/DP-BATT-010.yaml)
 
@@ -4178,7 +4179,7 @@ Source: [batt/DP-BATT-010.yaml](batt/DP-BATT-010.yaml)
 
 **Capacity**
 
-access: public · version 2
+access: public · version 3
 
 Capacity of the battery.
 
@@ -4199,13 +4200,13 @@ Capacity of the battery.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 6 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 11 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 11 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#batteryCapacity`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#batteryCapacity`
 
 Source: [batt/DP-BATT-011.yaml](batt/DP-BATT-011.yaml)
 
@@ -4213,7 +4214,7 @@ Source: [batt/DP-BATT-011.yaml](batt/DP-BATT-011.yaml)
 
 **Chemistry**
 
-access: public · version 2
+access: public · version 3
 
 Chemistry of the battery, taken from a code list; where no entry of the list fits, the value "other" with a free-text description.
 
@@ -4234,13 +4235,13 @@ Chemistry of the battery, taken from a code list; where no entry of the list fit
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 7 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 12 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 12 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#batteryChemistry`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#batteryChemistry`
 
 Source: [batt/DP-BATT-012.yaml](batt/DP-BATT-012.yaml)
 
@@ -4248,7 +4249,7 @@ Source: [batt/DP-BATT-012.yaml](batt/DP-BATT-012.yaml)
 
 **Hazardous substances**
 
-access: public · version 2
+access: public · version 3
 
 Hazardous substances present in the battery, except mercury, cadmium and lead.
 
@@ -4262,20 +4263,20 @@ Hazardous substances present in the battery, except mercury, cadmium and lead.
 
 | Battery category | Applicability |
 |---|---|
-| Electric vehicle batteries | mandatory |
-| LMT batteries | mandatory |
-| Industrial batteries > 2 kWh | mandatory |
+| Electric vehicle batteries | mandatory. May be left empty if the battery contains no hazardous substances. |
+| LMT batteries | mandatory. May be left empty if the battery contains no hazardous substances. |
+| Industrial batteries > 2 kWh | mandatory. May be left empty if the battery contains no hazardous substances. |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 8 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 13 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 13 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#hazardousSubstances`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#hazardousSubstances`
 
 Source: [batt/DP-BATT-013.yaml](batt/DP-BATT-013.yaml)
 
@@ -4283,7 +4284,7 @@ Source: [batt/DP-BATT-013.yaml](batt/DP-BATT-013.yaml)
 
 **Usable extinguishing agent**
 
-access: public · version 2
+access: public · version 3
 
 Extinguishing agent that can be used for the battery.
 
@@ -4304,7 +4305,7 @@ Extinguishing agent that can be used for the battery.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 9 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 14 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 14 (guidance)
 
 **Semantic identifiers**
 
@@ -4312,9 +4313,9 @@ From IDTA 02035-7 Digital Battery Passport – Part 7 Circularity, version 1.0 (
 
 - same as IDTA `urn:samm:io.admin-shell.idta.batterypass.circularity:1.0.0#extinguishingAgents`
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#extinguishingAgent`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#extinguishingAgent`
 
 Source: [batt/DP-BATT-014.yaml](batt/DP-BATT-014.yaml)
 
@@ -4322,9 +4323,9 @@ Source: [batt/DP-BATT-014.yaml](batt/DP-BATT-014.yaml)
 
 **Critical raw materials**
 
-access: public · version 2
+access: public · version 3
 
-Critical raw materials present in the battery in a concentration above 0.1 % by weight.
+Critical raw materials as defined in Regulation (EU) 2024/1252 present in the battery in a concentration above 0.1 % by weight, taken from a code list.
 
 | | |
 |---|---|
@@ -4343,13 +4344,13 @@ Critical raw materials present in the battery in a concentration above 0.1 % by 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(a); Annex VI, Part A, point 10 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 15 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 15 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#criticalRawMaterials`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#criticalRawMaterials`
 
 Source: [batt/DP-BATT-015.yaml](batt/DP-BATT-015.yaml)
 
@@ -4357,7 +4358,7 @@ Source: [batt/DP-BATT-015.yaml](batt/DP-BATT-015.yaml)
 
 **Material composition**
 
-access: public · version 2
+access: public · version 3
 
 Material composition of the battery: its chemistry, the hazardous substances other than mercury, cadmium and lead, and the critical raw materials it contains.
 
@@ -4378,7 +4379,7 @@ Material composition of the battery: its chemistry, the hazardous substances oth
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(b) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 16 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 16 (guidance)
 
 Source: [batt/DP-BATT-016.yaml](batt/DP-BATT-016.yaml)
 
@@ -4386,7 +4387,7 @@ Source: [batt/DP-BATT-016.yaml](batt/DP-BATT-016.yaml)
 
 **Carbon footprint declaration**
 
-access: public · version 2
+access: public · version 3
 
 Carbon footprint declaration of the battery model.
 
@@ -4407,7 +4408,7 @@ Carbon footprint declaration of the battery model.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(c); Art. 7(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 17 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 17 (guidance)
 
 Source: [batt/DP-BATT-017.yaml](batt/DP-BATT-017.yaml)
 
@@ -4415,7 +4416,7 @@ Source: [batt/DP-BATT-017.yaml](batt/DP-BATT-017.yaml)
 
 **Carbon footprint label**
 
-access: public · version 2
+access: public · version 3
 
 Label showing the carbon footprint performance class of the battery model.
 
@@ -4436,7 +4437,7 @@ Label showing the carbon footprint performance class of the battery model.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(c); Art. 7(2) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 18 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 18 (guidance)
 
 Source: [batt/DP-BATT-018.yaml](batt/DP-BATT-018.yaml)
 
@@ -4444,7 +4445,7 @@ Source: [batt/DP-BATT-018.yaml](batt/DP-BATT-018.yaml)
 
 **Responsible sourcing information**
 
-access: public · version 2
+access: public · version 3
 
 Information on responsible sourcing as indicated in the report on the battery due diligence policy under Art. 52(3).
 
@@ -4465,7 +4466,7 @@ Information on responsible sourcing as indicated in the report on the battery du
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(d); Art. 48(1); Art. 52(3) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 19 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 19 (guidance)
 
 Source: [batt/DP-BATT-019.yaml](batt/DP-BATT-019.yaml)
 
@@ -4473,7 +4474,7 @@ Source: [batt/DP-BATT-019.yaml](batt/DP-BATT-019.yaml)
 
 **Recycled cobalt share**
 
-access: public · version 2
+access: public · version 3
 
 Percentage share of cobalt present in the active materials that has been recovered from battery manufacturing waste or post-consumer waste.
 
@@ -4494,7 +4495,7 @@ Percentage share of cobalt present in the active materials that has been recover
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(e); Art. 8(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 20 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 20 (guidance)
 
 Source: [batt/DP-BATT-020.yaml](batt/DP-BATT-020.yaml)
 
@@ -4502,7 +4503,7 @@ Source: [batt/DP-BATT-020.yaml](batt/DP-BATT-020.yaml)
 
 **Recycled lithium share**
 
-access: public · version 2
+access: public · version 3
 
 Percentage share of lithium present in the active materials that has been recovered from battery manufacturing waste or post-consumer waste.
 
@@ -4523,7 +4524,7 @@ Percentage share of lithium present in the active materials that has been recove
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(e); Art. 8(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 21 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 21 (guidance)
 
 Source: [batt/DP-BATT-021.yaml](batt/DP-BATT-021.yaml)
 
@@ -4531,7 +4532,7 @@ Source: [batt/DP-BATT-021.yaml](batt/DP-BATT-021.yaml)
 
 **Recycled nickel share**
 
-access: public · version 2
+access: public · version 3
 
 Percentage share of nickel present in the active materials that has been recovered from battery manufacturing waste or post-consumer waste.
 
@@ -4552,7 +4553,7 @@ Percentage share of nickel present in the active materials that has been recover
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(e); Art. 8(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 22 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 22 (guidance)
 
 Source: [batt/DP-BATT-022.yaml](batt/DP-BATT-022.yaml)
 
@@ -4560,7 +4561,7 @@ Source: [batt/DP-BATT-022.yaml](batt/DP-BATT-022.yaml)
 
 **Recycled lead share**
 
-access: public · version 2
+access: public · version 3
 
 Percentage share of lead present in the battery that has been recovered from waste.
 
@@ -4581,7 +4582,7 @@ Percentage share of lead present in the battery that has been recovered from was
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(e); Art. 8(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 23 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 23 (guidance)
 
 Source: [batt/DP-BATT-023.yaml](batt/DP-BATT-023.yaml)
 
@@ -4589,7 +4590,7 @@ Source: [batt/DP-BATT-023.yaml](batt/DP-BATT-023.yaml)
 
 **Renewable content share**
 
-access: public · version 2
+access: public · version 3
 
 Share of renewable content in the battery.
 
@@ -4610,13 +4611,13 @@ Share of renewable content in the battery.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(f) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 24 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 24 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#renewableContentShare`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#renewableContentShare`
 
 Source: [batt/DP-BATT-024.yaml](batt/DP-BATT-024.yaml)
 
@@ -4624,7 +4625,7 @@ Source: [batt/DP-BATT-024.yaml](batt/DP-BATT-024.yaml)
 
 **Rated capacity**
 
-access: public · version 2
+access: public · version 3
 
 Rated capacity of the battery in Ah.
 
@@ -4645,7 +4646,7 @@ Rated capacity of the battery in Ah.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(g) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 25 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 25 (guidance)
 
 Source: [batt/DP-BATT-025.yaml](batt/DP-BATT-025.yaml)
 
@@ -4653,7 +4654,7 @@ Source: [batt/DP-BATT-025.yaml](batt/DP-BATT-025.yaml)
 
 **Minimal voltage**
 
-access: public · version 2
+access: public · version 3
 
 Minimal voltage, with temperature ranges where relevant.
 
@@ -4674,13 +4675,13 @@ Minimal voltage, with temperature ranges where relevant.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(h) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 26 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 26 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#minimalVoltage`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#minimalVoltage`
 
 Source: [batt/DP-BATT-026.yaml](batt/DP-BATT-026.yaml)
 
@@ -4688,7 +4689,7 @@ Source: [batt/DP-BATT-026.yaml](batt/DP-BATT-026.yaml)
 
 **Nominal voltage**
 
-access: public · version 2
+access: public · version 3
 
 Nominal voltage, with temperature ranges where relevant.
 
@@ -4709,13 +4710,13 @@ Nominal voltage, with temperature ranges where relevant.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(h) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 27 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 27 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#nominalVoltage`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#nominalVoltage`
 
 Source: [batt/DP-BATT-027.yaml](batt/DP-BATT-027.yaml)
 
@@ -4723,7 +4724,7 @@ Source: [batt/DP-BATT-027.yaml](batt/DP-BATT-027.yaml)
 
 **Maximum voltage**
 
-access: public · version 2
+access: public · version 3
 
 Maximum voltage, with temperature ranges where relevant.
 
@@ -4744,13 +4745,13 @@ Maximum voltage, with temperature ranges where relevant.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(h) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 28 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 28 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#maximumVoltage`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#maximumVoltage`
 
 Source: [batt/DP-BATT-028.yaml](batt/DP-BATT-028.yaml)
 
@@ -4758,7 +4759,7 @@ Source: [batt/DP-BATT-028.yaml](batt/DP-BATT-028.yaml)
 
 **Original power capability**
 
-access: public · version 2
+access: public · version 3
 
 Original power capability in watts.
 
@@ -4779,13 +4780,13 @@ Original power capability in watts.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(i) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 29 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 29 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#originalPowerCapability`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#originalPowerCapability`
 
 Source: [batt/DP-BATT-029.yaml](batt/DP-BATT-029.yaml)
 
@@ -4793,7 +4794,7 @@ Source: [batt/DP-BATT-029.yaml](batt/DP-BATT-029.yaml)
 
 **Power limits**
 
-access: public · version 2
+access: public · version 3
 
 Limits of the power capability, with temperature range where relevant.
 
@@ -4814,13 +4815,13 @@ Limits of the power capability, with temperature range where relevant.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(i) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 30 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 30 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#powerLimit`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#powerLimit`
 
 Source: [batt/DP-BATT-030.yaml](batt/DP-BATT-030.yaml)
 
@@ -4828,7 +4829,7 @@ Source: [batt/DP-BATT-030.yaml](batt/DP-BATT-030.yaml)
 
 **Expected lifetime in cycles**
 
-access: public · version 2
+access: public · version 3
 
 Expected lifetime of the battery expressed in cycles.
 
@@ -4849,13 +4850,13 @@ Expected lifetime of the battery expressed in cycles.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(j) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 31 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 31 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#expectedLifetimeCycles`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#expectedLifetimeCycles`
 
 Source: [batt/DP-BATT-031.yaml](batt/DP-BATT-031.yaml)
 
@@ -4863,7 +4864,7 @@ Source: [batt/DP-BATT-031.yaml](batt/DP-BATT-031.yaml)
 
 **Reference test for the expected lifetime**
 
-access: public · version 2
+access: public · version 3
 
 Reference test used to determine the expected lifetime in cycles.
 
@@ -4884,13 +4885,13 @@ Reference test used to determine the expected lifetime in cycles.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(j) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 32 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 32 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#cycleLifeReferenceTest`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#cycleLifeReferenceTest`
 
 Source: [batt/DP-BATT-032.yaml](batt/DP-BATT-032.yaml)
 
@@ -4898,7 +4899,7 @@ Source: [batt/DP-BATT-032.yaml](batt/DP-BATT-032.yaml)
 
 **Capacity threshold for exhaustion**
 
-access: public · version 2
+access: public · version 3
 
 Capacity threshold at which the battery is considered exhausted; the Regulation names it for electric vehicle batteries only.
 
@@ -4919,13 +4920,13 @@ Capacity threshold at which the battery is considered exhausted; the Regulation 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(k) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 33 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 33 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#capacityExhaustionThreshold`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#capacityExhaustionThreshold`
 
 Source: [batt/DP-BATT-033.yaml](batt/DP-BATT-033.yaml)
 
@@ -4933,7 +4934,7 @@ Source: [batt/DP-BATT-033.yaml](batt/DP-BATT-033.yaml)
 
 **Temperature range when not in use**
 
-access: public · version 2
+access: public · version 3
 
 Temperature range that the battery can withstand when not in use, with the reference test.
 
@@ -4954,13 +4955,13 @@ Temperature range that the battery can withstand when not in use, with the refer
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(l) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 34 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 34 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#notInUseTemperatureRange`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#notInUseTemperatureRange`
 
 Source: [batt/DP-BATT-034.yaml](batt/DP-BATT-034.yaml)
 
@@ -4968,7 +4969,7 @@ Source: [batt/DP-BATT-034.yaml](batt/DP-BATT-034.yaml)
 
 **Commercial warranty period for calendar life**
 
-access: public · version 2
+access: public · version 3
 
 Period for which a commercial warranty for the calendar life of the battery applies.
 
@@ -4989,13 +4990,13 @@ Period for which a commercial warranty for the calendar life of the battery appl
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(m) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 35 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 35 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#commercialWarrantyPeriod`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#commercialWarrantyPeriod`
 
 Source: [batt/DP-BATT-035.yaml](batt/DP-BATT-035.yaml)
 
@@ -5003,7 +5004,7 @@ Source: [batt/DP-BATT-035.yaml](batt/DP-BATT-035.yaml)
 
 **Initial round trip energy efficiency**
 
-access: public · version 2
+access: public · version 3
 
 Round trip energy efficiency of the new battery.
 
@@ -5024,13 +5025,13 @@ Round trip energy efficiency of the new battery.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(n) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 36 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 36 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#initialRoundTripEnergyEfficiency`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#initialRoundTripEnergyEfficiency`
 
 Source: [batt/DP-BATT-036.yaml](batt/DP-BATT-036.yaml)
 
@@ -5038,7 +5039,7 @@ Source: [batt/DP-BATT-036.yaml](batt/DP-BATT-036.yaml)
 
 **Round trip energy efficiency at 50 % of cycle life**
 
-access: public · version 2
+access: public · version 3
 
 Round trip energy efficiency when half of the cycle life has been reached.
 
@@ -5059,13 +5060,13 @@ Round trip energy efficiency when half of the cycle life has been reached.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(n) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 37 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 37 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#roundTripEfficiencyAtHalfCycleLife`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#roundTripEfficiencyAtHalfCycleLife`
 
 Source: [batt/DP-BATT-037.yaml](batt/DP-BATT-037.yaml)
 
@@ -5073,7 +5074,7 @@ Source: [batt/DP-BATT-037.yaml](batt/DP-BATT-037.yaml)
 
 **Internal cell and pack resistance**
 
-access: public · version 2
+access: public · version 3
 
 Internal resistance of the battery cells and of the pack.
 
@@ -5094,14 +5095,14 @@ Internal resistance of the battery cells and of the pack.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(o) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 38 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 38 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- has the part EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#internalCellResistance`
-- has the part EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#internalPackResistance`
+- has the part EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#internalCellResistance`
+- has the part EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#internalPackResistance`
 
 Source: [batt/DP-BATT-038.yaml](batt/DP-BATT-038.yaml)
 
@@ -5109,7 +5110,7 @@ Source: [batt/DP-BATT-038.yaml](batt/DP-BATT-038.yaml)
 
 **Charge C-rate of the cycle-life test**
 
-access: public · version 2
+access: public · version 3
 
 C-rate at which the battery is charged in the relevant cycle-life test.
 
@@ -5130,13 +5131,13 @@ C-rate at which the battery is charged in the relevant cycle-life test.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(p) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 39 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 39 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#cycleLifeChargeCRate`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#cycleLifeChargeCRate`
 
 Source: [batt/DP-BATT-039.yaml](batt/DP-BATT-039.yaml)
 
@@ -5144,7 +5145,7 @@ Source: [batt/DP-BATT-039.yaml](batt/DP-BATT-039.yaml)
 
 **Discharge C-rate of the cycle-life test**
 
-access: public · version 2
+access: public · version 3
 
 C-rate at which the battery is discharged in the relevant cycle-life test.
 
@@ -5165,13 +5166,13 @@ C-rate at which the battery is discharged in the relevant cycle-life test.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(p) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 40 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 40 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#cycleLifeDischargeCRate`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#cycleLifeDischargeCRate`
 
 Source: [batt/DP-BATT-040.yaml](batt/DP-BATT-040.yaml)
 
@@ -5179,7 +5180,7 @@ Source: [batt/DP-BATT-040.yaml](batt/DP-BATT-040.yaml)
 
 **Separate collection symbol**
 
-access: public · version 2
+access: public · version 3
 
 The marking with the symbol for separate collection of batteries.
 
@@ -5200,13 +5201,13 @@ The marking with the symbol for separate collection of batteries.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(q); Art. 13(4) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 41 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 41 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#separateCollectionSymbol`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#separateCollectionSymbol`
 
 Source: [batt/DP-BATT-041.yaml](batt/DP-BATT-041.yaml)
 
@@ -5214,7 +5215,7 @@ Source: [batt/DP-BATT-041.yaml](batt/DP-BATT-041.yaml)
 
 **Cadmium or lead symbol**
 
-access: public · version 2
+access: public · version 3
 
 The marking with the chemical symbol for cadmium or lead.
 
@@ -5235,13 +5236,13 @@ The marking with the chemical symbol for cadmium or lead.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(q); Art. 13(5) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 42 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 42 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#chemicalSymbol`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#chemicalSymbol`
 
 Source: [batt/DP-BATT-042.yaml](batt/DP-BATT-042.yaml)
 
@@ -5249,7 +5250,7 @@ Source: [batt/DP-BATT-042.yaml](batt/DP-BATT-042.yaml)
 
 **EU declaration of conformity**
 
-access: public · version 2
+access: public · version 3
 
 The EU declaration of conformity of the battery, given as a web link to the document together with the data to check its integrity.
 
@@ -5270,13 +5271,13 @@ The EU declaration of conformity of the battery, given as a web link to the docu
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(r); Art. 18 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 43 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 43 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#euDeclarationOfConformity`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#euDeclarationOfConformity`
 
 Source: [batt/DP-BATT-043.yaml](batt/DP-BATT-043.yaml)
 
@@ -5284,7 +5285,7 @@ Source: [batt/DP-BATT-043.yaml](batt/DP-BATT-043.yaml)
 
 **Waste prevention and management information**
 
-access: public · version 2
+access: public · version 3
 
 Information on the prevention and management of waste batteries that Art. 74(1), points (a) to (f) lists, for example on collection and on the role of end-users.
 
@@ -5305,13 +5306,13 @@ Information on the prevention and management of waste batteries that Art. 74(1),
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 1(s); Art. 74(1), points (a) to (f) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 44 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 44 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#wasteBatteryPreventionManagementInfo`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#wasteBatteryPreventionManagementInfo`
 
 Source: [batt/DP-BATT-044.yaml](batt/DP-BATT-044.yaml)
 
@@ -5319,7 +5320,7 @@ Source: [batt/DP-BATT-044.yaml](batt/DP-BATT-044.yaml)
 
 **Printable and downloadable instructions for use**
 
-access: public · version 2
+access: public · version 3
 
 Clear and readable instructions for use in a format that can be printed, downloaded and saved on an electronic device, so that they remain available at all times, also when the battery breaks down.
 
@@ -5338,7 +5339,7 @@ Clear and readable instructions for use in a format that can be printed, downloa
 
 **Basis**
 
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 45 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 45 (guidance)
 
 **Notes** The guidance lists the data point as Annex XIII, point 1(t), pending the adoption of an amending act. The Regulation as consolidated on 13 August 2026 has no point 1(t); Annex XIII, point 1 ends with point (s). The data point therefore has no basis in the Regulation yet.
 
@@ -5348,7 +5349,7 @@ Source: [batt/DP-BATT-045.yaml](batt/DP-BATT-045.yaml)
 
 **Detailed composition**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Detailed composition of the battery model, including the materials used in the cathode, the anode and the electrolyte.
 
@@ -5369,13 +5370,13 @@ Detailed composition of the battery model, including the materials used in the c
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 2(a) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 46 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 46 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#detailedComposition`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#detailedComposition`
 
 Source: [batt/DP-BATT-046.yaml](batt/DP-BATT-046.yaml)
 
@@ -5383,7 +5384,7 @@ Source: [batt/DP-BATT-046.yaml](batt/DP-BATT-046.yaml)
 
 **Part numbers for components and sources for replacement spares**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Part numbers of the components of the battery and contact details of the sources from which replacement spares can be obtained, given as web links to the documents together with the data to check their integrity.
 
@@ -5404,7 +5405,7 @@ Part numbers of the components of the battery and contact details of the sources
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 2(b) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 47 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 47 (guidance)
 
 **Semantic identifiers**
 
@@ -5412,9 +5413,9 @@ From IDTA 02035-7 Digital Battery Passport – Part 7 Circularity, version 1.0 (
 
 - has the part IDTA `urn:samm:io.admin-shell.idta.batterypass.circularity:1.0.0#sparePartSources`
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#sparePartReplacementDetails`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#sparePartReplacementDetails`
 
 Source: [batt/DP-BATT-047.yaml](batt/DP-BATT-047.yaml)
 
@@ -5422,7 +5423,7 @@ Source: [batt/DP-BATT-047.yaml](batt/DP-BATT-047.yaml)
 
 **Dismantling information**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Information for dismantling the battery, at least exploded diagrams of the system or pack with the location of the cells, the disassembly sequence, the type and number of fastenings to be unlocked, the tools needed, warnings where parts may be damaged, and the number and layout of the cells. They are provided as web links to the documents, together with the data to check their integrity.
 
@@ -5443,7 +5444,7 @@ Information for dismantling the battery, at least exploded diagrams of the syste
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 2(c) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 48 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 48 (guidance)
 
 **Semantic identifiers**
 
@@ -5451,9 +5452,9 @@ From IDTA 02035-7 Digital Battery Passport – Part 7 Circularity, version 1.0 (
 
 - same as IDTA `urn:samm:io.admin-shell.idta.batterypass.circularity:1.0.0#dismantlingAndRemovalInformation`
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#dismantlingInformation`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#dismantlingInformation`
 
 Source: [batt/DP-BATT-048.yaml](batt/DP-BATT-048.yaml)
 
@@ -5461,7 +5462,7 @@ Source: [batt/DP-BATT-048.yaml](batt/DP-BATT-048.yaml)
 
 **Safety measures**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Safety measures to be taken, in particular when dismantling the battery. They are provided as web links to the documents, together with the data to check their integrity.
 
@@ -5482,13 +5483,13 @@ Safety measures to be taken, in particular when dismantling the battery. They ar
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 2(d) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 49 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 49 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#safetyMeasures`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#safetyMeasures`
 
 Source: [batt/DP-BATT-049.yaml](batt/DP-BATT-049.yaml)
 
@@ -5496,7 +5497,7 @@ Source: [batt/DP-BATT-049.yaml](batt/DP-BATT-049.yaml)
 
 **Results of test reports**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Results of the test reports that prove compliance with the requirements of the Regulation and of the delegated and implementing acts adopted under it. They are provided as web links to the documents, together with the data to check their integrity.
 
@@ -5517,13 +5518,13 @@ Results of the test reports that prove compliance with the requirements of the R
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 3 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 50 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 50 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#complianceTestReportResults`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#complianceTestReportResults`
 
 Source: [batt/DP-BATT-050.yaml](batt/DP-BATT-050.yaml)
 
@@ -5531,7 +5532,7 @@ Source: [batt/DP-BATT-050.yaml](batt/DP-BATT-050.yaml)
 
 **Rated capacity (current value)**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Current value of the rated capacity in Ah; the same parameter as data point DP-BATT-011, kept up to date for the individual battery.
 
@@ -5552,13 +5553,13 @@ Current value of the rated capacity in Ah; the same parameter as data point DP-B
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(a); Art. 10(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 51 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 51 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#ratedCapacity`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#ratedCapacity`
 
 **Notes** The value when the battery is placed on the market and whenever its status changes (Annex XIII, point 4(a)).
 
@@ -5568,7 +5569,7 @@ Source: [batt/DP-BATT-051.yaml](batt/DP-BATT-051.yaml)
 
 **Capacity fade**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Capacity fade in per cent.
 
@@ -5589,13 +5590,13 @@ Capacity fade in per cent.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(a); Art. 10(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 52 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 52 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#capacityFade`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#capacityFade`
 
 **Notes** The value when the battery is placed on the market and whenever its status changes (Annex XIII, point 4(a)).
 
@@ -5605,7 +5606,7 @@ Source: [batt/DP-BATT-052.yaml](batt/DP-BATT-052.yaml)
 
 **Power**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Power in watts.
 
@@ -5626,13 +5627,13 @@ Power in watts.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(a); Art. 10(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 53 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 53 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#powerCapability`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#powerCapability`
 
 **Notes** The value when the battery is placed on the market and whenever its status changes (Annex XIII, point 4(a)).
 
@@ -5642,7 +5643,7 @@ Source: [batt/DP-BATT-053.yaml](batt/DP-BATT-053.yaml)
 
 **Power fade**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Power fade in per cent.
 
@@ -5663,13 +5664,13 @@ Power fade in per cent.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(a); Art. 10(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 54 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 54 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#powerFade`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#powerFade`
 
 **Notes** The value when the battery is placed on the market and whenever its status changes (Annex XIII, point 4(a)).
 
@@ -5679,7 +5680,7 @@ Source: [batt/DP-BATT-054.yaml](batt/DP-BATT-054.yaml)
 
 **Internal resistance**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Internal resistance in ohms.
 
@@ -5700,13 +5701,13 @@ Internal resistance in ohms.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(a); Art. 10(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 55 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 55 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#internalResistance`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#internalResistance`
 
 **Notes** The value when the battery is placed on the market and whenever its status changes (Annex XIII, point 4(a)).
 
@@ -5716,7 +5717,7 @@ Source: [batt/DP-BATT-055.yaml](batt/DP-BATT-055.yaml)
 
 **Internal resistance increase**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Increase of the internal resistance in per cent.
 
@@ -5737,13 +5738,13 @@ Increase of the internal resistance in per cent.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(a); Art. 10(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 56 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 56 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#internalResistanceIncrease`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#internalResistanceIncrease`
 
 **Notes** The value when the battery is placed on the market and whenever its status changes (Annex XIII, point 4(a)).
 
@@ -5753,7 +5754,7 @@ Source: [batt/DP-BATT-056.yaml](batt/DP-BATT-056.yaml)
 
 **Round trip energy efficiency**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Round trip energy efficiency in per cent, where applicable.
 
@@ -5774,13 +5775,13 @@ Round trip energy efficiency in per cent, where applicable.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(a); Art. 10(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 57 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 57 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#roundTripEnergyEfficiency`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#roundTripEnergyEfficiency`
 
 **Notes** The value when the battery is placed on the market and whenever its status changes (Annex XIII, point 4(a)).
 
@@ -5790,7 +5791,7 @@ Source: [batt/DP-BATT-057.yaml](batt/DP-BATT-057.yaml)
 
 **Round trip energy efficiency fade**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Fade of the round trip energy efficiency in per cent, where applicable.
 
@@ -5811,13 +5812,13 @@ Fade of the round trip energy efficiency in per cent, where applicable.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(a); Art. 10(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 58 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 58 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#roundTripEnergyEfficiencyFade`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#roundTripEnergyEfficiencyFade`
 
 **Notes** The value when the battery is placed on the market and whenever its status changes (Annex XIII, point 4(a)).
 
@@ -5827,7 +5828,7 @@ Source: [batt/DP-BATT-058.yaml](batt/DP-BATT-058.yaml)
 
 **Expected lifetime in cycles (individual battery)**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Expected lifetime of the battery in cycles under the reference conditions for which it was designed, except for applications that are not cycle-based.
 
@@ -5848,13 +5849,13 @@ Expected lifetime of the battery in cycles under the reference conditions for wh
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(a); Art. 10(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 59 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 59 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#expectedLifetimeCyclesRest`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#expectedLifetimeCyclesRest`
 
 **Notes** The value when the battery is placed on the market and whenever its status changes (Annex XIII, point 4(a)).
 
@@ -5864,7 +5865,7 @@ Source: [batt/DP-BATT-059.yaml](batt/DP-BATT-059.yaml)
 
 **Expected lifetime in calendar years**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Expected lifetime of the battery in calendar years under the reference conditions for which it was designed.
 
@@ -5885,13 +5886,13 @@ Expected lifetime of the battery in calendar years under the reference condition
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(a); Art. 10(1) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 60 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 60 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#expectedLifetimeYears`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#expectedLifetimeYears`
 
 **Notes** The value when the battery is placed on the market and whenever its status changes (Annex XIII, point 4(a)).
 
@@ -5901,7 +5902,7 @@ Source: [batt/DP-BATT-060.yaml](batt/DP-BATT-060.yaml)
 
 **State of certified energy (SOCE)**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 State of health of the battery expressed as state of certified energy.
 
@@ -5915,20 +5916,20 @@ State of health of the battery expressed as state of certified energy.
 
 | Battery category | Applicability |
 |---|---|
-| Electric vehicle batteries | mandatory |
+| Electric vehicle batteries | mandatory. May be left empty for a new battery. |
 | LMT batteries | not to be filled – not for this category |
 | Industrial batteries > 2 kWh | not to be filled – not for this category |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(b); Art. 14 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 61 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 61 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#stateOfCertifiedEnergy`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#stateOfCertifiedEnergy`
 
 Source: [batt/DP-BATT-061.yaml](batt/DP-BATT-061.yaml)
 
@@ -5936,7 +5937,7 @@ Source: [batt/DP-BATT-061.yaml](batt/DP-BATT-061.yaml)
 
 **Remaining capacity**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 State of health of the battery: remaining capacity.
 
@@ -5951,19 +5952,19 @@ State of health of the battery: remaining capacity.
 | Battery category | Applicability |
 |---|---|
 | Electric vehicle batteries | not to be filled – not for this category |
-| LMT batteries | mandatory |
-| Industrial batteries > 2 kWh | if applicable. Only for stationary battery energy storage systems that have a battery management system. |
+| LMT batteries | if applicable. Mandatory if the battery has a battery management system. May be left empty for a new battery. |
+| Industrial batteries > 2 kWh | if applicable. Mandatory only for stationary battery energy storage systems that have a battery management system. May be left empty for a new battery. |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(b); Art. 14 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 62 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 62 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#remainingCapacity`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#remainingCapacity`
 
 Source: [batt/DP-BATT-062.yaml](batt/DP-BATT-062.yaml)
 
@@ -5971,7 +5972,7 @@ Source: [batt/DP-BATT-062.yaml](batt/DP-BATT-062.yaml)
 
 **Remaining power capability**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 State of health of the battery: remaining power capability, where possible.
 
@@ -5986,19 +5987,19 @@ State of health of the battery: remaining power capability, where possible.
 | Battery category | Applicability |
 |---|---|
 | Electric vehicle batteries | not to be filled – not for this category |
-| LMT batteries | mandatory |
-| Industrial batteries > 2 kWh | if applicable. Only for stationary battery energy storage systems that have a battery management system. |
+| LMT batteries | if applicable. Mandatory if the battery has a battery management system. May be left empty for a new battery or where the value cannot be determined. |
+| Industrial batteries > 2 kWh | if applicable. Mandatory only for stationary battery energy storage systems that have a battery management system. May be left empty for a new battery or where the value cannot be determined. |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(b); Art. 14 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 63 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 63 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#remainingPowerCapability`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#remainingPowerCapability`
 
 Source: [batt/DP-BATT-063.yaml](batt/DP-BATT-063.yaml)
 
@@ -6006,7 +6007,7 @@ Source: [batt/DP-BATT-063.yaml](batt/DP-BATT-063.yaml)
 
 **Remaining round trip efficiency**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 State of health of the battery: remaining round trip efficiency, where possible.
 
@@ -6021,19 +6022,19 @@ State of health of the battery: remaining round trip efficiency, where possible.
 | Battery category | Applicability |
 |---|---|
 | Electric vehicle batteries | not to be filled – not for this category |
-| LMT batteries | mandatory |
-| Industrial batteries > 2 kWh | if applicable. Only for stationary battery energy storage systems that have a battery management system. |
+| LMT batteries | if applicable. Mandatory if the battery has a battery management system. May be left empty for a new battery or where the value cannot be determined. |
+| Industrial batteries > 2 kWh | if applicable. Mandatory only for stationary battery energy storage systems that have a battery management system. May be left empty for a new battery or where the value cannot be determined. |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(b); Art. 14 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 64 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 64 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#remainingRoundTripEfficiency`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#remainingRoundTripEfficiency`
 
 Source: [batt/DP-BATT-064.yaml](batt/DP-BATT-064.yaml)
 
@@ -6041,7 +6042,7 @@ Source: [batt/DP-BATT-064.yaml](batt/DP-BATT-064.yaml)
 
 **Evolution of self-discharging rates**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 State of health of the battery: evolution of the self-discharging rates, where possible.
 
@@ -6056,19 +6057,19 @@ State of health of the battery: evolution of the self-discharging rates, where p
 | Battery category | Applicability |
 |---|---|
 | Electric vehicle batteries | not to be filled – not for this category |
-| LMT batteries | mandatory |
-| Industrial batteries > 2 kWh | if applicable. Only for stationary battery energy storage systems that have a battery management system. |
+| LMT batteries | if applicable. Mandatory if the battery has a battery management system. May be left empty for a new battery or where the value cannot be determined. |
+| Industrial batteries > 2 kWh | if applicable. Mandatory only for stationary battery energy storage systems that have a battery management system. May be left empty for a new battery or where the value cannot be determined. |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(b); Art. 14 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 65 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 65 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#selfDischargingRateSet`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#selfDischargingRate`
 
 Source: [batt/DP-BATT-065.yaml](batt/DP-BATT-065.yaml)
 
@@ -6076,7 +6077,7 @@ Source: [batt/DP-BATT-065.yaml](batt/DP-BATT-065.yaml)
 
 **Ohmic resistance**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 State of health of the battery: ohmic resistance, where possible.
 
@@ -6091,19 +6092,19 @@ State of health of the battery: ohmic resistance, where possible.
 | Battery category | Applicability |
 |---|---|
 | Electric vehicle batteries | not to be filled – not for this category |
-| LMT batteries | mandatory |
-| Industrial batteries > 2 kWh | if applicable. Only for stationary battery energy storage systems that have a battery management system. |
+| LMT batteries | if applicable. Mandatory if the battery has a battery management system. May be left empty for a new battery or where the value cannot be determined. |
+| Industrial batteries > 2 kWh | if applicable. Mandatory only for stationary battery energy storage systems that have a battery management system. May be left empty for a new battery or where the value cannot be determined. |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(b); Art. 14 (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 66 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 66 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#ohmicResistance`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#ohmicResistance`
 
 Source: [batt/DP-BATT-066.yaml](batt/DP-BATT-066.yaml)
 
@@ -6111,7 +6112,7 @@ Source: [batt/DP-BATT-066.yaml](batt/DP-BATT-066.yaml)
 
 **Battery status**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Status of the battery: original, repurposed, re-used, remanufactured or waste.
 
@@ -6132,13 +6133,13 @@ Status of the battery: original, repurposed, re-used, remanufactured or waste.
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(c) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 67 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 67 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#batteryStatus`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#batteryStatus`
 
 Source: [batt/DP-BATT-067.yaml](batt/DP-BATT-067.yaml)
 
@@ -6146,7 +6147,7 @@ Source: [batt/DP-BATT-067.yaml](batt/DP-BATT-067.yaml)
 
 **Number of charging and discharging cycles**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Number of charging and discharging cycles of the battery.
 
@@ -6160,21 +6161,20 @@ Number of charging and discharging cycles of the battery.
 
 | Battery category | Applicability |
 |---|---|
-| Electric vehicle batteries | if applicable. From the time the battery is first used. |
-| LMT batteries | if applicable. From the time the battery is first used. |
-| Industrial batteries > 2 kWh | if applicable. From the time the battery is first used. |
+| Electric vehicle batteries | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
+| LMT batteries | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
+| Industrial batteries > 2 kWh | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(d) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 68 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 68 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- has the part EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#numberOfChargingCycles`
-- has the part EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#numberOfDischargingCycles`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#numberOfChargingAndDischargingCycles`
 
 Source: [batt/DP-BATT-068.yaml](batt/DP-BATT-068.yaml)
 
@@ -6182,7 +6182,7 @@ Source: [batt/DP-BATT-068.yaml](batt/DP-BATT-068.yaml)
 
 **Negative events**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Negative events in the use of the battery, such as accidents.
 
@@ -6196,20 +6196,20 @@ Negative events in the use of the battery, such as accidents.
 
 | Battery category | Applicability |
 |---|---|
-| Electric vehicle batteries | if applicable. From the time the battery is first used. |
-| LMT batteries | if applicable. From the time the battery is first used. |
-| Industrial batteries > 2 kWh | if applicable. From the time the battery is first used. |
+| Electric vehicle batteries | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
+| LMT batteries | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
+| Industrial batteries > 2 kWh | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(d) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 69 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 69 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#negativeEvents`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#negativeEvents`
 
 Source: [batt/DP-BATT-069.yaml](batt/DP-BATT-069.yaml)
 
@@ -6217,7 +6217,7 @@ Source: [batt/DP-BATT-069.yaml](batt/DP-BATT-069.yaml)
 
 **Operating environmental conditions**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Periodically recorded information on the environmental conditions in which the battery operates, including temperature.
 
@@ -6231,20 +6231,20 @@ Periodically recorded information on the environmental conditions in which the b
 
 | Battery category | Applicability |
 |---|---|
-| Electric vehicle batteries | if applicable. From the time the battery is first used. |
-| LMT batteries | if applicable. From the time the battery is first used. |
-| Industrial batteries > 2 kWh | if applicable. From the time the battery is first used. |
+| Electric vehicle batteries | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
+| LMT batteries | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
+| Industrial batteries > 2 kWh | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(d) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 70 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 70 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#environmentalConditionHistogramSet`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#environmentalConditionHistogramSet`
 
 Source: [batt/DP-BATT-070.yaml](batt/DP-BATT-070.yaml)
 
@@ -6252,7 +6252,7 @@ Source: [batt/DP-BATT-070.yaml](batt/DP-BATT-070.yaml)
 
 **State of charge**
 
-access: restricted to named actors · version 2
+access: restricted to named actors · version 3
 
 Periodically recorded information on the state of charge.
 
@@ -6266,19 +6266,54 @@ Periodically recorded information on the state of charge.
 
 | Battery category | Applicability |
 |---|---|
-| Electric vehicle batteries | if applicable. From the time the battery is first used. |
-| LMT batteries | if applicable. From the time the battery is first used. |
-| Industrial batteries > 2 kWh | if applicable. From the time the battery is first used. |
+| Electric vehicle batteries | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
+| LMT batteries | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
+| Industrial batteries > 2 kWh | mandatory. Mandatory from the time the battery is first used; may be left empty for a new battery. |
 
 **Basis**
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Annex XIII, point 4(d) (regulation)
-- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 71 (guidance)
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 71 (guidance)
 
 **Semantic identifiers**
 
-From European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0:
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0:
 
-- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#stateOfChargeHistogram`
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#stateOfChargeHistogram`
 
 Source: [batt/DP-BATT-071.yaml](batt/DP-BATT-071.yaml)
+
+#### DP-BATT-072
+
+**Voluntary data**
+
+access: public · version 1
+
+Further product data that the economic operator provides voluntarily. It does not introduce or change the meaning of the data points the law requires.
+
+| | |
+|---|---|
+| Refers to | battery model |
+| Provided by | economic operator that places the battery on the market (Art. 77(4)); after preparation for re-use, repurposing or remanufacturing, or when the battery becomes waste, the operator named in Art. 77(7) |
+
+**Access** The guidance lists the data point as public information.
+
+| Battery category | Applicability |
+|---|---|
+| Electric vehicle batteries | optional |
+| LMT batteries | optional |
+| Industrial batteries > 2 kWh | optional |
+
+**Basis**
+
+- [European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en), data point 72 (guidance)
+
+**Semantic identifiers**
+
+From European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), voluntary data vocabulary 2.0.0:
+
+- same as EU DPP registry `https://repository.product-passport.ec.europa.eu/semantics/core/vocabs/voluntary-data-vocabulary#voluntaryData`
+
+**Notes** The Regulation does not provide for voluntary data; the guidance offers the data point as an option for all three categories. The concept of the EU registry is tied to it by the release notes of the Semantic Data Artifacts 2.0.0, which introduce voluntaryData as the data point for voluntary product data.
+
+Source: [batt/DP-BATT-072.yaml](batt/DP-BATT-072.yaml)

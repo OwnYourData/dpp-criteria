@@ -12,8 +12,9 @@ target: passport
 method: automated
 check:
   type: json_schema
-  artifacts: example-1.0.0
   serialization: compressed
-  content_specification: https://example.org/spec/1.0.0
-  schemas:
-  - schema: https://example.org/spec/1.0.0/schemas/a.schema.json
+  releases:
+  - artifacts: example-1.0.0
+    content_specification: https://example.org/spec/1.0.0
+    schemas:
+    - schema: https://example.org/spec/1.0.0/schemas/a.schema.json

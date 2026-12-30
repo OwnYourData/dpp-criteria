@@ -49,7 +49,7 @@ notes: ""
 | `requires_features` | Feature flags from the controlled list below. Empty means "applies to every service". |
 | `applies_if` | Passport criteria only. A list of JSON assertions (see `http`) on the fetched passport. If one does not hold, the result is `skipped`. |
 | `catalogue_ref` | Catalogue rows whose check this criterion carries. Several rows that lead to the same check share one criterion, so a check counts only once in "N of M". |
-| `check.type` | One of `http`, `tls`, `shacl`, `resolve`, `did`, `proof`, `links`, `html`, `element_ids`, `json_schema`, `declaration`. Each type is implemented once in the runner; a pull request that needs a new type adds it to the runner in the same PR. A check accepts only the fields listed for its type below; any other key, including a misspelt one, is a schema error. |
+| `check.type` | One of `http`, `tls`, `shacl`, `resolve`, `did`, `proof`, `links`, `html`, `element_ids`, `json_schema`, `registry`, `declaration`. Each type is implemented once in the runner; a pull request that needs a new type adds it to the runner in the same PR. A check accepts only the fields listed for its type below; any other key, including a misspelt one, is a schema error. |
 
 ### Placeholders in checks
 
@@ -353,35 +353,78 @@ Where placeholders are substituted, and how:
   otherwise `passed`. Whether the elements follow the data model is a matter
   of `shacl` (DPP-INT-005).
 - **json_schema** — the passport fetched via `{productId}` against JSON Schemas
-  (draft 2020-12) of a third-party artifact set. `artifacts` names the set by
-  its id in `artifacts/` (see "Artifact sets"); the runner provides its files
-  unchanged and resolves `$ref` only within the set.
+  (draft 2020-12) of a third-party artifact set.
   - `serialization: compressed` — the schemas describe the compressed
     serialization of EN 18223 (5.2). A passport in the expanded full
     serialization (an `elements` array at the top level, Annex A) is `skipped`
     (`not_evaluated`).
-  - `content_specification` — the passport must list this value in
-    `contentSpecificationIds`; otherwise the criterion is `skipped`
-    (`not_evaluated`), for example for another version of the same
-    specification. Which passports a criterion concerns at all is said by
-    `applies_if`.
-  - `schemas` — the `$id`s of the schemas the passport is validated against.
-    An entry with `if_content_specification` applies only if the passport also
-    lists that value. A schema that is not part of the artifact set makes the
-    criterion `skipped` (`not_evaluated`).
-  - `exclude_findings_of` — `$id`s of schemas, for example a core schema that
-    the applied schemas include, whose findings this criterion does not report
-    because other criteria check those attributes.
-  - `vocabularies: true` — every string value of the passport that is an IRI
-    `<scheme>#<name>` of a SKOS concept scheme of the artifact set must be a
-    concept of that scheme. An IRI of the publisher's vocabularies whose
-    scheme the set does not contain gives a warning.
+  - `releases` — one entry per release of the artifacts. The passport is
+    validated against the first release whose `content_specification` it
+    lists in `contentSpecificationIds`; if it lists none of them, the criterion
+    is `skipped` (`not_evaluated`), for example for a release the criterion
+    does not cover. Which passports a criterion concerns at all is said by
+    `applies_if`. Each release has:
+    - `artifacts` — the set by its id in `artifacts/` (see "Artifact sets");
+      the runner provides its files unchanged and resolves `$ref` only within
+      the set.
+    - `content_specification` — the value that selects this release.
+    - `schemas` — the `$id`s of the schemas the passport is validated against.
+      An entry with `if_content_specification` applies only if the passport
+      also lists that value. A schema that is not part of the artifact set
+      makes the criterion `skipped` (`not_evaluated`).
+    - `exclude_findings_of` — `$id`s of schemas, for example a core schema that
+      the applied schemas include, whose findings this criterion does not
+      report because other criteria check those attributes.
+    - `vocabularies: true` — every string value of the passport that is an IRI
+      `<scheme>#<name>` of a SKOS concept scheme of the artifact set must be a
+      concept of that scheme. An IRI of the publisher's vocabularies whose
+      scheme the set does not contain gives a warning.
+    - `codes` — values that are codes of a controlled vocabulary: each value at
+      `path` must be the `skos:notation` of a concept of the SKOS concept
+      scheme `vocabulary` of the artifact set, compared without regard to case.
+      `path` is an RFC 9535 JSONPath of the forms `$.<member>`,
+      `$..<member>` (the member at any depth) and either followed by `[*]` or
+      `.<member>` segments, for example `$.batteryChemistry[*].value`. `code`
+      is the publisher's message code for such a finding. A vocabulary the set
+      does not contain makes the criterion `skipped` (`not_evaluated`).
 
   Finding: every error of a schema, with the JSON Pointer of the value and,
-  where the schema names one, the publisher's message code; the alternatives
-  of an `anyOf` or `oneOf` are reported as one finding. Result: `failed` if
-  there is an error or a value that is not a concept of its scheme, otherwise
-  `warning` if there is a warning, otherwise `passed`.
+  where the schema names one, the publisher's message code: under `message`
+  (`{"type": "<code>"}`) or under `errorMessage`, keyed by the failing keyword
+  (for a missing member, the code of that member); the alternatives of an
+  `anyOf` or `oneOf` are reported as one finding. Result: `failed` if there is
+  an error, a value that is not a concept of its scheme or not a code of its
+  vocabulary, otherwise `warning` if there is a warning, otherwise `passed`.
+- **registry** — what the EU DPP registry requires of the passport it
+  retrieves at the product identifier; `rule` selects one requirement. All
+  rules except `content_specifications` need a product identifier and are
+  otherwise `skipped` (`not_evaluated`).
+  - `content_specifications` with `artifacts` (ids of artifact sets): the
+    release manifests (`manifest.json`) of the sets say which releases exist,
+    in which layer (core, product group, subgroup), from and until when they
+    are valid, which core releases a product group release works with and
+    whether, and which, subgroup it requires. `contentSpecificationIds` must
+    name one release of the core and one of the product group, the subgroup
+    where required, releases that fit together and are valid on the day of the
+    check; otherwise a violation. A content specification on the host of the
+    manifests that none of them knows gives a warning. If the passport names
+    no release the manifests know, only these warnings are given.
+  - `redirects` with `max_redirects`: the request for the passport (Accept:
+    application/json) may follow at most that many redirects, none from an
+    HTTPS URL to an HTTP URL; otherwise a violation.
+  - `size` with `max_bytes`: the body of that answer may have at most that
+    many bytes; otherwise a violation.
+  - `default_representation` with `serialization: compressed`: that answer,
+    requested without any query parameter of its own, must be a JSON object
+    without an `elements` array at the top level; otherwise a violation. A HEAD
+    request to the product identifier that is not answered with 2xx gives a
+    warning.
+  - `product_identifier` with `path`: the string at the JSONPath (`$.<member>`)
+    must equal the product identifier as requested, before any redirect;
+    otherwise a violation.
+
+  Result: `failed` on a violation, otherwise `warning` if there is a warning,
+  otherwise `passed`.
 - **declaration** — for `self-declared`: the service file must contain an entry
   under `declarations` with this criterion's ID, a `statement` and an
   `evidence` URL. The runner only checks presence and that the URL answers.
@@ -539,7 +582,7 @@ exactly one code:
 | `needs_credentials` | The check needs test credentials the runner does not have. | `method: automated-auth`; a step with `auth: token` |
 | `not_sent` | A read-only run (see below) does not send a step of the check. | a step with `POST` or `PATCH` |
 | `unreachable` | No TCP connection to the service (see "Requests and steps"). | name not resolvable, connection refused |
-| `not_evaluated` | The runner cannot evaluate the check as specified. | check type, or a part of a check, not implemented; self-declarations not evaluated; a placeholder without value; an unusable regular expression or JSONPath; a part the `tls` check cannot test; no shapes available; `json_schema` with a passport in the expanded full serialization, without the required content specification, or with a schema or artifact set the runner does not have; `html` with `markup_errors` and no Nu Html Checker; a criterion file that does not match the schema; an error in the runner |
+| `not_evaluated` | The runner cannot evaluate the check as specified. | check type, or a part of a check, not implemented; self-declarations not evaluated; a placeholder without value; an unusable regular expression or JSONPath; a part the `tls` check cannot test; no shapes available; `json_schema` with a passport in the expanded full serialization, without a content specification of one of its releases, or with a schema, vocabulary or artifact set the runner does not have; `registry` without a product identifier where the rule needs one; `html` with `markup_errors` and no Nu Html Checker; a criterion file that does not match the schema; an error in the runner |
 
 `not_applicable` and `not_implemented` describe the service; `not_sent`,
 `needs_credentials`, `unreachable` and `not_evaluated` describe the run. The
@@ -576,7 +619,8 @@ checks").
 ### Artifact sets
 
 `artifacts/<id>.yaml` describes a set of files from a third party that a check
-uses, today the JSON Schemas and vocabularies of `json_schema`
+uses, today the JSON Schemas and vocabularies of `json_schema` and the release
+manifests of `registry`
 (`schema/artifact.schema.json`). The repository holds only this description,
 never the files:
 
