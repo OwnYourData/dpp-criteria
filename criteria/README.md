@@ -505,7 +505,7 @@ Catalogue rows: DPP-DAT-011, DPP-STO-031, DPP-STO-040 · Source: [dat/DPP-DAT-01
 
 **Passport header uses the EN 18223 attributes**
 
-**MUST** · checked on: published passport · automated · status: proposed · version 3
+**MUST** · checked on: published passport · automated · status: proposed · version 4
 
 > A DPP MUST carry the attributes of the DigitalProductPassport class under their published names, including all mandatory ones (digitalProductPassportId, uniqueProductIdentifier, granularity, dppSchemaVersion, dppStatus, lastUpdated, economicOperatorId).
 
@@ -515,7 +515,7 @@ Catalogue rows: DPP-DAT-011, DPP-STO-031, DPP-STO-040 · Source: [dat/DPP-DAT-01
 
 **How it is checked** The passport fetched via the product identifier is validated against the SHACL shapes of the SOyA structure [`DigitalProductPassport`](../soya/DigitalProductPassport.yml); only the results tagged with this criterion's ID count.
 
-**Notes** facilityId is optional (0..1), contentSpecificationIds may repeat (0..\*). lastUpdated is an ISO 8601 UTC timestamp. dppStatus is a free string; values outside the examples active, inactive, archived, invalid give a warning, independent of capitalisation. The concepts of the vocabulary instance-status in the Semantic Data Artifacts 1.0.0 of the EU DPP registry (European Commission, 30 October 2026) give no warning: https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#validStatus and #invalidStatus. dppSchemaVersion and contentSpecificationIds are strings and are not resolved. A passport ID that is not a URI gives a warning. Draft-era names (ProductID, DPPStatus, …) fail because the published attribute is missing.
+**Notes** facilityId is optional (0..1), contentSpecificationIds may repeat (0..\*). lastUpdated is an ISO 8601 UTC timestamp. dppStatus is a free string; values outside the examples active, inactive, archived, invalid give a warning, independent of capitalisation. The concepts of the vocabulary instance-status of the EU DPP registry give no warning: in the Semantic Data Artifacts 2.0.0 (European Commission, 17 December 2026) as their codes validStatus and invalidStatus, independent of capitalisation; in release 1.0.0 (30 October 2026) as the concept IRIs https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#validStatus and #invalidStatus. dppSchemaVersion and contentSpecificationIds are strings and are not resolved. A passport ID that is not a URI gives a warning. Draft-era names (ProductID, DPPStatus, …) fail because the published attribute is missing.
 
 Catalogue rows: DPP-DAT-014, DPP-CRT-009, DPP-DAT-007, DPP-DAT-009, DPP-ID-025 · Source: [dat/DPP-DAT-014.yaml](dat/DPP-DAT-014.yaml)
 
@@ -973,12 +973,13 @@ Catalogue rows: DPP-REG-024 · Source: [reg/DPP-REG-024.yaml](reg/DPP-REG-024.ya
 
 **Passport names complete and current content specifications of the EU DPP registry**
 
-**MUST** · checked on: published passport · automated · status: proposed · version 1
+**MUST** · checked on: published passport · automated · status: proposed · version 2
 
 > contentSpecificationIds MUST name a release of the core, of the product group and, where the product group requires one, of a subgroup, in releases the EU DPP registry knows and that are valid on the day of the check.
 
 **Basis**
 
+- EN 18223:2026, 4.1.2.1, Table 1 (harmonised standard)
 - European Commission, DPP Registry – Semantic Data Artifacts, release 2.0.0 (17 December 2026), README, 1. Content Specification IDs (guidance)
 - European Commission, DPP Registry Semantic Data Guide, version 2.0 (18 December 2026), 3.2 Core vocabulary (contentSpecificationIds); 2.3 Versioning (guidance)
 - European Commission, DPP Registry User Guide for Economic Operators, version 1.04 (17 December 2026), Annex A.4 (guidance)
@@ -987,7 +988,7 @@ Catalogue rows: DPP-REG-024 · Source: [reg/DPP-REG-024.yaml](reg/DPP-REG-024.ya
 
 **How it is checked** contentSpecificationIds must name a core release, a product group release and, where the product group requires one, a subgroup release that fit together and are valid today, according to the release manifests of the artifact set `eu-dpp-2.0.0`. A content specification of the registry that no manifest knows gives a warning.
 
-**Notes** Checked against the release manifests of the artifact sets named under artifacts: each manifest gives the id of a release of the core, of a product group or of a subgroup, the period in which it is valid (validFrom, validUntil), the core releases a product group release works with and whether, and which, subgroup it requires. A violation is a missing core or product group release, a missing or not allowed subgroup, releases that do not fit together, or a release outside its period. A content specification of the registry that none of the manifests knows, for example a release before 2.0.0, gives a warning: the registry rejects a release it does not know or that is no longer active, and the artifacts do not say whether an earlier release is still accepted. The user guide is not legally binding; it describes how the registry handles registrations.
+**Notes** Checked against the release manifests of the artifact sets named under artifacts: each manifest gives the id of a release of the core, of a product group or of a subgroup, the period in which it is valid (validFrom, validUntil), the core releases a product group release works with and whether, and which, subgroup it requires. A violation is a missing core or product group release, a missing or not allowed subgroup, releases that do not fit together, or a release outside its period. A content specification of the registry that none of the manifests knows, for example a release before 2.0.0, gives a warning: the registry rejects a release it does not know or that is no longer active, and the artifacts do not say whether an earlier release is still accepted. EN 18223 provides the attribute contentSpecificationIds as an optional list of strings; which entries it must hold for the registry comes from the guidance of the Commission. The user guide is not legally binding; it describes how the registry handles registrations.
 
 Source: [reg/DPP-REG-025.yaml](reg/DPP-REG-025.yaml)
 

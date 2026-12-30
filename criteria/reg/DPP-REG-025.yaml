@@ -1,5 +1,5 @@
 id: DPP-REG-025
-version: 1
+version: 2
 status: proposed
 title: Passport names complete and current content specifications of the EU DPP registry
 statement: >-
@@ -7,6 +7,9 @@ statement: >-
   requires one, of a subgroup, in releases the EU DPP registry knows and that are valid on the day of the check.
 level: MUST
 basis:
+- source: EN 18223:2026
+  clause: 4.1.2.1, Table 1
+  kind: harmonised-standard
 - source: European Commission, DPP Registry – Semantic Data Artifacts, release 2.0.0 (17 December 2026), README
   clause: 1. Content Specification IDs
   kind: guidance
@@ -37,5 +40,7 @@ notes: >-
   period. A content specification of the registry that none of the manifests knows,
   for example a release before 2.0.0, gives a warning: the registry rejects a
   release it does not know or that is no longer active, and the artifacts do not say
-  whether an earlier release is still accepted. The user guide is not legally
+  whether an earlier release is still accepted. EN 18223 provides the attribute
+  contentSpecificationIds as an optional list of strings; which entries it must
+  hold for the registry comes from the guidance of the Commission. The user guide is not legally
   binding; it describes how the registry handles registrations.

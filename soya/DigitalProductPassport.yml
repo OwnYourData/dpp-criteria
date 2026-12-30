@@ -200,6 +200,8 @@ content:
         '@list':
         - sh:pattern: ^(active|inactive|archived|invalid)$
           sh:flags: i
+        - sh:pattern: ^(validStatus|invalidStatus)$
+          sh:flags: i
         - sh:in:
             '@list':
             - https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#validStatus
@@ -207,8 +209,8 @@ content:
       sh:severity:
         '@id': sh:Warning
       sh:message: '[DPP-DAT-014] dppStatus is none of the example values active, inactive, archived, invalid
-        and no concept of the EU vocabulary instance-status (validStatus, invalidStatus); allowed if a legal
-        act defines it.'
+        and no concept of the EU vocabulary instance-status (code validStatus or invalidStatus, or in
+        release 1.0.0 the concept IRI); allowed if a legal act defines it.'
   - type: OverlayShacl
     base: DigitalProductPassport
     name: DppResponsibleOperator
