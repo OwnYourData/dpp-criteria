@@ -31,7 +31,7 @@ REGIME_NOTES = {
         "batteries with a capacity greater than 2 kWh and electric vehicle batteries "
         "(Art. 77(1)). The data points follow the numbering, the battery categories and the "
         "applicability of the European Commission's [Guidance Document: Digital Batteries "
-        "Passport – data points by category, version 4 of 19 November 2026]"
+        "Passport – data points by category, version 5 of 23 December 2026]"
         "(https://single-market-economy.ec.europa.eu/document/download/"
         "cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en) (© European Union, 2026, CC BY 4.0); names and "
         "descriptions are paraphrased and the access and granularity entries are added from the "

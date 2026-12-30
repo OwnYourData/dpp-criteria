@@ -1,5 +1,5 @@
 id: DP-BATT-071
-version: 2
+version: 3
 regime: BATT
 tier: regime
 name: State of charge
@@ -19,28 +19,31 @@ access_notes: >-
   have a legitimate interest and to which information.
 battery_applicability:
   ev:
-    status: if-applicable
+    status: mandatory
     note: >-
-      From the time the battery is first used.
+      Mandatory from the time the battery is first used; may be left empty for a new
+      battery.
   lmt:
-    status: if-applicable
+    status: mandatory
     note: >-
-      From the time the battery is first used.
+      Mandatory from the time the battery is first used; may be left empty for a new
+      battery.
   industrial:
-    status: if-applicable
+    status: mandatory
     note: >-
-      From the time the battery is first used.
+      Mandatory from the time the battery is first used; may be left empty for a new
+      battery.
 basis:
 - source: Regulation (EU) 2023/1542 (Batteries)
   clause: Annex XIII, point 4(d)
   kind: regulation
   url: https://eur-lex.europa.eu/eli/reg/2023/1542/oj
-- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026"
+- source: "European Commission, Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026"
   clause: data point 71
   kind: guidance
   url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
 semantic_ids:
 - scheme: eu-dpp
-  id: https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-vocabulary#stateOfChargeHistogram
+  id: https://repository.product-passport.ec.europa.eu/semantics/products/batteries/vocabs/battery-vocabulary#stateOfChargeHistogram
   relation: same-as
-  source: European Commission, DPP Registry – Semantic Data Artifacts 1.0.0 (30 October 2026), battery vocabulary 1.0.0
+  source: European Commission, DPP Registry – Semantic Data Artifacts 2.0.0 (17 December 2026), battery vocabulary 2.0.0

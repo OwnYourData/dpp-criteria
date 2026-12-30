@@ -68,8 +68,8 @@ The data points of the regime `BATT` cover the battery passport, which LMT
 batteries, industrial batteries with a capacity greater than 2 kWh and electric
 vehicle batteries need from 18 February 2027 (Regulation (EU) 2023/1542,
 Art. 77(1)). They follow the European Commission's
-[Guidance Document: Digital Batteries Passport – data points by category, version 4 of 19 November 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en)
-(© European Union, 2026, reused under CC BY 4.0): `DP-BATT-001` to `DP-BATT-071`
+[Guidance Document: Digital Batteries Passport – data points by category, version 5 of 23 December 2026](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en)
+(© European Union, 2026, reused under CC BY 4.0): `DP-BATT-001` to `DP-BATT-072`
 carry the numbers of the guidance, and each file names the guidance data point
 in `basis` with `kind: guidance`, next to the clause of the Regulation. Names
 and descriptions are paraphrased; access and granularity come from the
@@ -132,7 +132,7 @@ semantic_ids:
 
 | Field | Rule |
 |---|---|
-| `scheme` | `idta-cds`: identifiers the Industrial Digital Twin Association (IDTA) publishes in its submodel templates, of the form `https://admin-shell.io/idta/…` or `urn:samm:io.admin-shell.idta.…`. `iec-cdd`: IRDI of the IEC Common Data Dictionary (IEC 61360), of the form `0112/2///…`. `eu-dpp`: concepts of the SKOS vocabularies in the EU DPP registry's Semantic Data Artifacts, of the form `https://repository.product-passport.ec.europa.eu/…/vocabs/<vocabulary>#<concept>`; the artifact set is described in [`artifacts/eu-dpp-1.0.0.yaml`](artifacts/eu-dpp-1.0.0.yaml). `eclass` is reserved: the schema rejects it until it is cleared whether ECLASS identifiers may be published in this repository. |
+| `scheme` | `idta-cds`: identifiers the Industrial Digital Twin Association (IDTA) publishes in its submodel templates, of the form `https://admin-shell.io/idta/…` or `urn:samm:io.admin-shell.idta.…`. `iec-cdd`: IRDI of the IEC Common Data Dictionary (IEC 61360), of the form `0112/2///…`. `eu-dpp`: concepts of the SKOS vocabularies in the EU DPP registry's Semantic Data Artifacts, of the form `https://repository.product-passport.ec.europa.eu/…/vocabs/<vocabulary>#<concept>`; the concepts are those of the release the artifact set [`artifacts/eu-dpp-2.0.0.yaml`](artifacts/eu-dpp-2.0.0.yaml) describes. `eclass` is reserved: the schema rejects it until it is cleared whether ECLASS identifiers may be published in this repository. |
 | `id` | The identifier exactly as published. Only the identifier: no names, definitions or other content of the dictionary. |
 | `relation` | `same-as`: the identifier denotes the same information as the data point. `is-case-of`: the source declares the concept of the data point a case of the concept the identifier denotes (`isCaseOf` of an AAS concept description); that concept can be more general, or the same concept in another dictionary or model. `has-part`: the identifier denotes a part of the information of the data point, for example one of two values the data point combines. |
 | `source` | Document and version that tie the identifier to the data point. |
@@ -144,7 +144,8 @@ similar name is not enough. Where that document declares the concept a case of
 further concepts (`isCaseOf`), these are listed with `is-case-of` and the same
 `source`. For `eu-dpp`, the tie is the clause of the Regulation that the scope
 note of the concept names, or, for a concept of the passport header, the
-reference to EN 18223 together with the attribute name.
+reference to EN 18223 together with the attribute name, or the release notes
+of the artifacts where they introduce the concept for the data point.
 
 Adding or correcting `semantic_ids` does not change the meaning of a data point
 and does not bump its `version`.

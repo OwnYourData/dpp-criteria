@@ -1,0 +1,29 @@
+id: DPP-REG-029
+version: 1
+status: proposed
+title: Passport names the product identifier it is retrieved by
+statement: >-
+  The uniqueProductIdentifier in the passport MUST be the product identifier the passport is retrieved by.
+level: MUST
+basis:
+- source: European Commission, DPP Registry User Guide for Economic Operators, version 1.04 (17 December 2026)
+  clause: Annex A.4
+  kind: guidance
+- source: European Commission, DPP Registry API Integration Guide for Economic Operators, version 1.1 (18 December 2026)
+  clause: 1.2, The unique product identifier (UPI)
+  kind: guidance
+target: passport
+method: automated
+requires_features: []
+applies_if:
+- path: $.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/.+')]
+  exists: true
+check:
+  type: registry
+  rule: product_identifier
+  path: $.uniqueProductIdentifier
+notes: >-
+  Compared as strings with the product identifier as it was requested, before any
+  redirect. The registry uses the identifier of a registration exactly as submitted
+  and rejects a passport whose uniqueProductIdentifier differs from it. The guides
+  are not legally binding; they describe how the registry handles registrations.

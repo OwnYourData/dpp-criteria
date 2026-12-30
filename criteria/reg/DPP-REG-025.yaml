@@ -1,0 +1,41 @@
+id: DPP-REG-025
+version: 1
+status: proposed
+title: Passport names complete and current content specifications of the EU DPP registry
+statement: >-
+  contentSpecificationIds MUST name a release of the core, of the product group and, where the product group
+  requires one, of a subgroup, in releases the EU DPP registry knows and that are valid on the day of the check.
+level: MUST
+basis:
+- source: European Commission, DPP Registry – Semantic Data Artifacts, release 2.0.0 (17 December 2026), README
+  clause: 1. Content Specification IDs
+  kind: guidance
+- source: European Commission, DPP Registry Semantic Data Guide, version 2.0 (18 December 2026)
+  clause: 3.2 Core vocabulary (contentSpecificationIds); 2.3 Versioning
+  kind: guidance
+- source: European Commission, DPP Registry User Guide for Economic Operators, version 1.04 (17 December 2026)
+  clause: Annex A.4
+  kind: guidance
+target: passport
+method: automated
+requires_features: []
+applies_if:
+- path: $.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/.+')]
+  exists: true
+check:
+  type: registry
+  rule: content_specifications
+  artifacts:
+  - eu-dpp-2.0.0
+notes: >-
+  Checked against the release manifests of the artifact sets named under artifacts:
+  each manifest gives the id of a release of the core, of a product group or of a
+  subgroup, the period in which it is valid (validFrom, validUntil), the core
+  releases a product group release works with and whether, and which, subgroup it
+  requires. A violation is a missing core or product group release, a missing or not
+  allowed subgroup, releases that do not fit together, or a release outside its
+  period. A content specification of the registry that none of the manifests knows,
+  for example a release before 2.0.0, gives a warning: the registry rejects a
+  release it does not know or that is no longer active, and the artifacts do not say
+  whether an earlier release is still accepted. The user guide is not legally
+  binding; it describes how the registry handles registrations.

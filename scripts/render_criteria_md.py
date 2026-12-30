@@ -334,25 +334,57 @@ def describe_links(c):
     return [s]
 
 
-def describe_json_schema(c):
-    always = [code(x["schema"]) for x in c.get("schemas", []) if "if_content_specification" not in x]
-    cond = [x for x in c.get("schemas", []) if "if_content_specification" in x]
-    s = (f"The passport fetched via the product identifier must name the content specification "
-         f"{code(c['content_specification'])} and is validated against the JSON "
-         f"{'Schema' if len(always) == 1 else 'Schemas'} {', '.join(always)} of the artifact set "
-         f"{code(c['artifacts'])}")
+def describe_json_schema_release(r):
+    always = [code(x["schema"]) for x in r.get("schemas", []) if "if_content_specification" not in x]
+    cond = [x for x in r.get("schemas", []) if "if_content_specification" in x]
+    s = (f"If the passport names the content specification {code(r['content_specification'])}, it is "
+         f"validated against the JSON {'Schema' if len(always) == 1 else 'Schemas'} {', '.join(always)} "
+         f"of the artifact set {code(r['artifacts'])}")
     if cond:
         s += (f"; {len(cond)} further {'schema applies' if len(cond) == 1 else 'schemas apply'} "
               f"if it names {'its' if len(cond) == 1 else 'their'} content specification")
     s += "."
-    if c.get("exclude_findings_of"):
-        s += " Findings of " + ", ".join(code(x) for x in c["exclude_findings_of"]) + " are not reported."
-    if c.get("vocabularies"):
+    if r.get("exclude_findings_of"):
+        s += " Findings of " + ", ".join(code(x) for x in r["exclude_findings_of"]) + " are not reported."
+    if r.get("vocabularies"):
         s += (" Every value that is an IRI of a concept scheme of the artifact set must be a "
               "concept of that scheme.")
+    if r.get("codes"):
+        s += (f" The values at {', '.join(code(x['path']) for x in r['codes'])} must be codes "
+              "of their controlled vocabularies.")
+    return s
+
+
+def describe_json_schema(c):
+    lines = [describe_json_schema_release(r) for r in c.get("releases", [])]
+    tail = "A passport that names none of these content specifications is not evaluated."
     if c.get("serialization") == "compressed":
-        s += " A passport in the expanded full serialization is not evaluated."
-    return [s]
+        tail += " Neither is a passport in the expanded full serialization."
+    return lines + [tail]
+
+
+REGISTRY_RULES = {
+    "content_specifications": lambda c: (
+        "contentSpecificationIds must name a core release, a product group release and, where the "
+        "product group requires one, a subgroup release that fit together and are valid today, "
+        "according to the release manifests of the artifact "
+        f"{'set' if len(c['artifacts']) == 1 else 'sets'} {', '.join(code(a) for a in c['artifacts'])}. "
+        "A content specification of the registry that no manifest knows gives a warning."),
+    "redirects": lambda c: (
+        f"The product identifier must lead to the passport with at most {c['max_redirects']} "
+        f"{'redirect' if c['max_redirects'] == 1 else 'redirects'}, none of them from HTTPS to HTTP."),
+    "size": lambda c: f"The passport as delivered must not be larger than {c['max_bytes']:,} bytes.",
+    "default_representation": lambda c: (
+        "Requested without a representation parameter, the product identifier must return the "
+        "compressed serialization (a JSON object without an elements array). HEAD that does not "
+        "answer with 2xx gives a warning."),
+    "product_identifier": lambda c: (
+        f"The value at {code(c['path'])} must be the product identifier the passport is requested by."),
+}
+
+
+def describe_registry(c):
+    return [REGISTRY_RULES[c["rule"]](c)]
 
 
 def describe_declaration(c):
@@ -372,6 +404,7 @@ DESCRIBE = {
     "html": describe_html,
     "element_ids": describe_element_ids,
     "json_schema": describe_json_schema,
+    "registry": describe_registry,
     "declaration": describe_declaration,
 }
 

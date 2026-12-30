@@ -1,0 +1,29 @@
+id: DPP-REG-028
+version: 1
+status: proposed
+title: Passport is not larger than the registry validates
+statement: >-
+  The passport returned at the product identifier MUST NOT be larger than 5 MB, the most the EU DPP registry
+  accepts for semantic validation.
+level: MUST
+basis:
+- source: European Commission, DPP Registry User Guide for Economic Operators, version 1.04 (17 December 2026)
+  clause: Annex A.4
+  kind: guidance
+target: passport
+method: automated
+requires_features: []
+applies_if:
+- path: $.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/.+')]
+  exists: true
+check:
+  type: registry
+  rule: size
+  max_bytes: 5000000
+notes: >-
+  The size is that of the response body of the passport as delivered, requested with
+  Accept: application/json. The user guide names 5 MB without saying whether it
+  means 5,000,000 or 5,242,880 bytes; the check uses the smaller value. The limit of
+  10 MB in the same guide applies to files uploaded for a submission, not to the
+  retrieved passport. The user guide is not legally binding; it describes how the
+  registry handles registrations.

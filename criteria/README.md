@@ -10,10 +10,10 @@ Statements paraphrase their sources; they are not quotations of the standards. O
 
 | | active | proposed | total |
 |---|---:|---:|---:|
-| Published passport (dpplint) | 6 | 26 | 32 |
+| Published passport (dpplint) | 6 | 31 | 37 |
 | DPP service (dpp-validator) | 15 | 14 | 29 |
 | Economic operator (self-declared) | 0 | 1 | 1 |
-| **All criteria** | 21 | 41 | 62 |
+| **All criteria** | 21 | 46 | 67 |
 
 How to read the entries:
 
@@ -103,6 +103,11 @@ How to read the entries:
 | ID | Title | Level | Checked on | Status |
 |---|---|---|---|---|
 | [DPP-REG-024](#dpp-reg-024) | Product identifier has the form the EU DPP registry accepts | SHOULD | published passport | proposed |
+| [DPP-REG-025](#dpp-reg-025) | Passport names complete and current content specifications of the EU DPP registry | MUST | published passport | proposed |
+| [DPP-REG-026](#dpp-reg-026) | Product identifier returns the compressed serialization by default | MUST | published passport | proposed |
+| [DPP-REG-027](#dpp-reg-027) | Product identifier reaches the passport within three redirects | MUST | published passport | proposed |
+| [DPP-REG-028](#dpp-reg-028) | Passport is not larger than the registry validates | MUST | published passport | proposed |
+| [DPP-REG-029](#dpp-reg-029) | Passport names the product identifier it is retrieved by | MUST | published passport | proposed |
 
 **Access control**
 
@@ -964,6 +969,110 @@ Catalogue rows: DPP-DEX-006 · Source: [dex/DPP-DEX-006.yaml](dex/DPP-DEX-006.ya
 
 Catalogue rows: DPP-REG-024 · Source: [reg/DPP-REG-024.yaml](reg/DPP-REG-024.yaml)
 
+### DPP-REG-025
+
+**Passport names complete and current content specifications of the EU DPP registry**
+
+**MUST** · checked on: published passport · automated · status: proposed · version 1
+
+> contentSpecificationIds MUST name a release of the core, of the product group and, where the product group requires one, of a subgroup, in releases the EU DPP registry knows and that are valid on the day of the check.
+
+**Basis**
+
+- European Commission, DPP Registry – Semantic Data Artifacts, release 2.0.0 (17 December 2026), README, 1. Content Specification IDs (guidance)
+- European Commission, DPP Registry Semantic Data Guide, version 2.0 (18 December 2026), 3.2 Core vocabulary (contentSpecificationIds); 2.3 Versioning (guidance)
+- European Commission, DPP Registry User Guide for Economic Operators, version 1.04 (17 December 2026), Annex A.4 (guidance)
+
+**Applies only if** the passport meets: `$.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/.+')]` exists (otherwise skipped).
+
+**How it is checked** contentSpecificationIds must name a core release, a product group release and, where the product group requires one, a subgroup release that fit together and are valid today, according to the release manifests of the artifact set `eu-dpp-2.0.0`. A content specification of the registry that no manifest knows gives a warning.
+
+**Notes** Checked against the release manifests of the artifact sets named under artifacts: each manifest gives the id of a release of the core, of a product group or of a subgroup, the period in which it is valid (validFrom, validUntil), the core releases a product group release works with and whether, and which, subgroup it requires. A violation is a missing core or product group release, a missing or not allowed subgroup, releases that do not fit together, or a release outside its period. A content specification of the registry that none of the manifests knows, for example a release before 2.0.0, gives a warning: the registry rejects a release it does not know or that is no longer active, and the artifacts do not say whether an earlier release is still accepted. The user guide is not legally binding; it describes how the registry handles registrations.
+
+Source: [reg/DPP-REG-025.yaml](reg/DPP-REG-025.yaml)
+
+### DPP-REG-026
+
+**Product identifier returns the compressed serialization by default**
+
+**MUST** · checked on: published passport · automated · status: proposed · version 1
+
+> Requested without a representation parameter, the product identifier MUST return the passport in the compressed serialization of EN 18223, and it SHOULD answer HEAD as well as GET.
+
+**Basis**
+
+- European Commission, DPP Registry API Integration Guide for Economic Operators, version 1.1 (18 December 2026), 1.2, UPI resolution and redirects; DPP representation (guidance)
+
+**Applies only if** the passport meets: `$.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/.+')]` exists (otherwise skipped).
+
+**How it is checked** Requested without a representation parameter, the product identifier must return the compressed serialization (a JSON object without an elements array). HEAD that does not answer with 2xx gives a warning.
+
+**Notes** The product identifier is requested as it is, with GET and Accept: application/json and without a representation parameter; the registry adds none. The answer must be a JSON object without an elements array at the top level, which marks the expanded full serialization (EN 18223 Annex A). A HEAD request that is not answered with a 2xx status gives a warning, because the guide says resolvers should support HEAD and GET. Whether the passport follows the data model is checked by other criteria. The guide is not legally binding; it describes how the registry retrieves a passport.
+
+Source: [reg/DPP-REG-026.yaml](reg/DPP-REG-026.yaml)
+
+### DPP-REG-027
+
+**Product identifier reaches the passport within three redirects**
+
+**MUST** · checked on: published passport · automated · status: proposed · version 1
+
+> The product identifier MUST lead to the passport with at most three redirects, all of them to HTTPS URLs.
+
+**Basis**
+
+- European Commission, DPP Registry API Integration Guide for Economic Operators, version 1.1 (18 December 2026), 1.2, UPI resolution and redirects (guidance)
+- European Commission, DPP Registry User Guide for Economic Operators, version 1.04 (17 December 2026), Annex A.4 (guidance)
+
+**Applies only if** the passport meets: `$.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/.+')]` exists (otherwise skipped).
+
+**How it is checked** The product identifier must lead to the passport with at most 3 redirects, none of them from HTTPS to HTTP.
+
+**Notes** The redirects are counted on the request for the passport with Accept: application/json, from the product identifier to the answer that is not a redirect. More redirects than max\_redirects, or a redirect from an HTTPS URL to an HTTP URL, are a violation. The registry also validates each redirect target before it follows it; which targets it refuses beyond that is not stated and not checked. The guides are not legally binding; they describe how the registry retrieves a passport.
+
+Source: [reg/DPP-REG-027.yaml](reg/DPP-REG-027.yaml)
+
+### DPP-REG-028
+
+**Passport is not larger than the registry validates**
+
+**MUST** · checked on: published passport · automated · status: proposed · version 1
+
+> The passport returned at the product identifier MUST NOT be larger than 5 MB, the most the EU DPP registry accepts for semantic validation.
+
+**Basis**
+
+- European Commission, DPP Registry User Guide for Economic Operators, version 1.04 (17 December 2026), Annex A.4 (guidance)
+
+**Applies only if** the passport meets: `$.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/.+')]` exists (otherwise skipped).
+
+**How it is checked** The passport as delivered must not be larger than 5,000,000 bytes.
+
+**Notes** The size is that of the response body of the passport as delivered, requested with Accept: application/json. The user guide names 5 MB without saying whether it means 5,000,000 or 5,242,880 bytes; the check uses the smaller value. The limit of 10 MB in the same guide applies to files uploaded for a submission, not to the retrieved passport. The user guide is not legally binding; it describes how the registry handles registrations.
+
+Source: [reg/DPP-REG-028.yaml](reg/DPP-REG-028.yaml)
+
+### DPP-REG-029
+
+**Passport names the product identifier it is retrieved by**
+
+**MUST** · checked on: published passport · automated · status: proposed · version 1
+
+> The uniqueProductIdentifier in the passport MUST be the product identifier the passport is retrieved by.
+
+**Basis**
+
+- European Commission, DPP Registry User Guide for Economic Operators, version 1.04 (17 December 2026), Annex A.4 (guidance)
+- European Commission, DPP Registry API Integration Guide for Economic Operators, version 1.1 (18 December 2026), 1.2, The unique product identifier (UPI) (guidance)
+
+**Applies only if** the passport meets: `$.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/.+')]` exists (otherwise skipped).
+
+**How it is checked** The value at `$.uniqueProductIdentifier` must be the product identifier the passport is requested by.
+
+**Notes** Compared as strings with the product identifier as it was requested, before any redirect. The registry uses the identifier of a registration exactly as submitted and rejects a passport whose uniqueProductIdentifier differs from it. The guides are not legally binding; they describe how the registry handles registrations.
+
+Source: [reg/DPP-REG-029.yaml](reg/DPP-REG-029.yaml)
+
 ## Access control
 
 ### DPP-ACC-003
@@ -1380,7 +1489,7 @@ Catalogue rows: DPP-OPS-006 · Source: [ops/DPP-OPS-006.yaml](ops/DPP-OPS-006.ya
 
 **Battery passport exposes the public Annex XIII data**
 
-**MUST** · checked on: published passport · automated · status: proposed · version 2
+**MUST** · checked on: published passport · automated · status: proposed · version 3
 
 > A battery passport MUST make the information that Annex XIII lists as public accessible to everyone.
 
@@ -1388,11 +1497,13 @@ Catalogue rows: DPP-OPS-006 · Source: [ops/DPP-OPS-006.yaml](ops/DPP-OPS-006.ya
 
 - [Regulation (EU) 2023/1542 (Batteries)](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), Art. 77(2), second subparagraph, point (a); Annex XIII, point 1 (regulation)
 
-**Applies only if** the passport meets: `$.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/product/batteries/[0-9]+[.][0-9]+[.][0-9]+')]` exists (otherwise skipped).
+**Applies only if** the passport meets: `$.contentSpecificationIds[?match(@, 'https://repository[.]product-passport[.]ec[.]europa[.]eu/(semantics/products|product)/batteries/[0-9]+[.][0-9]+[.][0-9]+')]` exists (otherwise skipped).
 
-**How it is checked** The passport fetched via the product identifier must name the content specification `https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0` and is validated against the JSON Schema `https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0/schemas/pub-batteries.schema.json` of the artifact set `eu-dpp-1.0.0`; 3 further schemas apply if it names their content specification. Findings of `https://repository.product-passport.ec.europa.eu/core/1.0.0/schemas/core.schema.json` are not reported. Every value that is an IRI of a concept scheme of the artifact set must be a concept of that scheme. A passport in the expanded full serialization is not evaluated.
+**How it is checked** If the passport names the content specification `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/2.0.0`, it is validated against the JSON Schema `https://repository.product-passport.ec.europa.eu/semantics/products/batteries/2.0.0/schemas/pub-batteries.schema.json` of the artifact set `eu-dpp-2.0.0`; 3 further schemas apply if it names their content specification. Findings of `https://repository.product-passport.ec.europa.eu/semantics/core/2.0.0/schemas/core.schema.json` are not reported. The values at `$..unit`, `$..binRangeUnit`, `$..binValueUnit`, `$..observedCharacteristic`, `$.batteryChemistry[*].value`, `$.criticalRawMaterials[*]`, `$.chemicalSymbol[*]` must be codes of their controlled vocabularies.
+If the passport names the content specification `https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0`, it is validated against the JSON Schema `https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0/schemas/pub-batteries.schema.json` of the artifact set `eu-dpp-1.0.0`; 3 further schemas apply if it names their content specification. Findings of `https://repository.product-passport.ec.europa.eu/core/1.0.0/schemas/core.schema.json` are not reported. Every value that is an IRI of a concept scheme of the artifact set must be a concept of that scheme.
+A passport that names none of these content specifications is not evaluated. Neither is a passport in the expanded full serialization.
 
-**Notes** Checked with the JSON Schemas of the public view (pub) in the Semantic Data Artifacts 1.0.0 of the EU DPP registry (European Commission, 30 October 2026; artifacts/eu-dpp-1.0.0.yaml): the schema for batteries and, if the passport names the content specification of a subgroup (electric vehicle, industrial, light means of transport), the schema of that subgroup. Values that are concepts of the vocabularies of the release, such as the battery category or the chemistry, must be concepts of the vocabulary they name. The header of the core schema is not reported here; DPP-DAT-014 and the other header criteria check it. The schemas describe the compressed serialization of EN 18223 (5.2); a passport in the expanded full serialization (Annex A, an elements array) is not evaluated. A battery passport that names no content specification of the EU registry is not rated; one that names another version than 1.0.0 is not evaluated. The artifacts are licensed under EUPL 1.2. This repository holds no copy of them: the runner fetches the files unchanged when it is built and checks them against their SHA-256.
+**Notes** Checked with the JSON Schemas of the public view (pub) in the Semantic Data Artifacts of the EU DPP registry, against the release the passport names in contentSpecificationIds: release 2.0.0 (European Commission, 17 December 2026; artifacts/eu-dpp-2.0.0.yaml) or release 1.0.0 (30 October 2026; artifacts/eu-dpp-1.0.0.yaml). The passport is validated against the schema for batteries and, if it names the content specification of a subgroup (electric vehicle, industrial, light means of transport), the schema of that subgroup. Each finding gives the message code of the registry where the schema names one. In release 2.0.0, values from a controlled vocabulary are codes: units, observed characteristics, the chemistry, the critical raw materials and the chemical symbols must each be the notation of a concept of their vocabulary, compared without regard to case as in the SHACL shapes of the release. In release 1.0.0 such values are IRIs and must be concepts of the vocabulary they name. The other rules of the SHACL shapes, such as those on multilingual texts and on the cycle-life test, are not checked here, nor are the restricted views (res1 to res3), which need access the checker does not have. The header of the core schema is not reported here; DPP-DAT-014 and the other header criteria check it. The schemas describe the compressed serialization of EN 18223 (5.2); a passport in the expanded full serialization (Annex A, an elements array) is not evaluated. A battery passport that names no content specification of the EU registry is not rated; one that names another release is not evaluated. Whether the registry still accepts the release a passport names is checked by DPP-REG-025. The artifacts of release 2.0.0 are licensed under CC BY 4.0, those of release 1.0.0 under EUPL 1.2. This repository holds no copy of them: the runner fetches the files unchanged when it is built and checks them against their SHA-256.
 
 Catalogue rows: DPP-BAT-002 · Source: [bat/DPP-BAT-002.yaml](bat/DPP-BAT-002.yaml)
 
