@@ -1,5 +1,5 @@
 id: DPP-DAT-014
-version: 3
+version: 4
 status: proposed
 title: Passport header uses the EN 18223 attributes
 statement: >-
@@ -27,9 +27,10 @@ notes: >-
   facilityId is optional (0..1), contentSpecificationIds may repeat (0..*). lastUpdated
   is an ISO 8601 UTC timestamp. dppStatus is a free string; values outside the examples
   active, inactive, archived, invalid give a warning, independent of capitalisation.
-  The concepts of the vocabulary instance-status in the Semantic
-  Data Artifacts 1.0.0 of the EU DPP registry (European Commission, 30 October
-  2026) give no warning:
+  The concepts of the vocabulary instance-status of the EU DPP registry give no
+  warning: in the Semantic Data Artifacts 2.0.0 (European Commission, 17 December
+  2026) as their codes validStatus and invalidStatus, independent of capitalisation;
+  in release 1.0.0 (30 October 2026) as the concept IRIs
   https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#validStatus
   and #invalidStatus.
   dppSchemaVersion and contentSpecificationIds are strings and are not resolved.
