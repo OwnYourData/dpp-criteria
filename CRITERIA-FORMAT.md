@@ -629,12 +629,33 @@ never the files:
   and its SHA-256);
 - `archive`: the publication of the publisher and its SHA-256, if the files
   come from an archive;
+- `page`: the page of the publisher where it offers the current release, if
+  there is one;
 - `source.url`: where the runner fetches the files, with `files` listing each
   file's `path` in the set, its `source` below `source.url` and its SHA-256.
 
 A runner fetches the files when it is built, rejects every file whose SHA-256
 differs, and ships them unchanged together with the licence text and the
 description. A check names the set by its `id`.
+
+### What results are checked against
+
+`scripts/checked_against.rb` writes, as JSON, what a runner built from a
+checkout of this repository checks against (`schema/checked-against.schema.json`):
+
+- `criteria`: the commit of the checkout and its date, with links to exactly
+  that state and to the list of criteria;
+- `artifacts`: the artifact sets that criteria name, newest first, each with a
+  link to its description at that commit and, where the description has one,
+  its `page`;
+- `guidance`: the guidance documents that data points name in `basis`, per
+  regime;
+- `standards`: the harmonised standards that criteria name in `basis`.
+
+A runner builds this file when it is built and shows it next to its results,
+together with the sentence that results are no certification. Nothing in it
+is maintained by hand: it changes with the criteria, artifact sets and data
+points it is built from.
 
 ### Controlled feature flags
 

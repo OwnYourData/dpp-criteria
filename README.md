@@ -12,7 +12,7 @@ standards EN 18216, EN 18219, EN 18220, EN 18221, EN 18222 and EN 18223.
 - `artifacts/` – descriptions of third-party artifact sets that checks use (where a runner fetches them, their licence and the SHA-256 of each file); the files themselves are not in this repository
 - `tests/schema/` – valid and invalid examples for the JSON Schemas
 - `schema/` – JSON Schemas for the four file types
-- `scripts/` – build and test the structures with the SOyA web-cli, run the schema test vectors, render `criteria/README.md`, `datapoints/README.md` and the funding notice in this README
+- `scripts/` – build and test the structures with the SOyA web-cli, run the schema test vectors, render `criteria/README.md`, `datapoints/README.md` and the funding notice in this README, and write what a runner checks against (`checked_against.rb`)
 - `config/funding.yml` – the funding notice, the one place where its wording is kept
 
 The format is described in [CRITERIA-FORMAT.md](CRITERIA-FORMAT.md), the data

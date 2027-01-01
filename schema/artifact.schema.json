@@ -22,6 +22,7 @@
       }
     },
     "archive": { "$ref": "#/$defs/download" },
+    "page": { "type": "string", "pattern": "^https://\\S+$" },
     "source": {
       "type": "object",
       "additionalProperties": false,

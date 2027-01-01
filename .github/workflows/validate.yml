@@ -24,6 +24,10 @@ jobs:
         run: check-jsonschema --schemafile schema/artifact.schema.json artifacts/*.yaml
       - name: Schema test vectors
         run: sh scripts/test_schema.sh
+      - name: What a runner checks against (scripts/checked_against.rb)
+        run: |
+          ruby scripts/checked_against.rb > checked-against.json
+          check-jsonschema --schemafile schema/checked-against.schema.json checked-against.json
       - name: File name matches id
         run: |
           fail=0
