@@ -955,17 +955,17 @@ Catalogue rows: DPP-DEX-006 · Source: [dex/DPP-DEX-006.yaml](dex/DPP-DEX-006.ya
 
 **Product identifier has the form the EU DPP registry accepts**
 
-**SHOULD** · checked on: published passport · automated · status: proposed · version 1
+**SHOULD** · checked on: published passport · automated · status: proposed · version 2
 
 > The unique product identifier SHOULD be an HTTPS URL of at most 2000 characters, the form in which the EU DPP registry accepts it.
 
 **Basis**
 
-- [European Commission, DPP Registry User Guide for Economic Operators, version 1.03 (16 September 2026)](https://single-market-economy.ec.europa.eu/document/download/079a45e2-469f-4eec-b1e5-32e8e05d1357_en?filename=dpp_registry_user_guide_for_economic_operators.pdf), 6.2.1, 6.2.2 (guidance)
+- [European Commission, DPP Registry User Guide for Economic Operators, version 1.04 (17 December 2026)](https://single-market-economy.ec.europa.eu/document/download/a71b5d30-fbb4-4d8e-a0b4-6ee9e4e55e7d_en?filename=dpp_registry_user_guide_for_economic_operators.pdf), 6.2.1; Annex A.3, A.4 (guidance)
 
 **How it is checked** The passport fetched via the product identifier is validated against the SHACL shapes of the SOyA structure [`DigitalProductPassport`](../soya/DigitalProductPassport.yml); only the results tagged with this criterion's ID count.
 
-**Notes** Checked in the SOyA structure DigitalProductPassport: uniqueProductIdentifier starts with https:// and has at most 2000 characters. The user guide asks for the identifier as a URL of at most 2000 characters, and its error text for file submissions requires https:// (6.2.1). It also names unsupported protocols, domains and ports and problems with redirects as reasons for rejection (6.2.2), without saying which domains and ports are allowed; these are not checked. Whether the identifier resolves to the passport is rated by DPP-ID-001. The user guide is not legally binding; it describes how the registry handles registrations.
+**Notes** Checked in the SOyA structure DigitalProductPassport: uniqueProductIdentifier starts with https:// and has at most 2000 characters. The user guide asks for the identifier as a URL of at most 2000 characters (6.2.1). Its error messages for submissions require a URL starting with https:// without spaces (Annex A.3) and reject, when a request is validated, a URL that is empty, malformed or holds user credentials, a host or port that is not allowed and any scheme other than https (Annex A.4), without saying which hosts and ports are allowed; spaces, credentials, hosts and ports are not checked here. Redirects are rated by DPP-REG-027. Whether the identifier resolves to the passport is rated by DPP-ID-001. The user guide is not legally binding; it describes how the registry handles registrations.
 
 Catalogue rows: DPP-REG-024 · Source: [reg/DPP-REG-024.yaml](reg/DPP-REG-024.yaml)
 

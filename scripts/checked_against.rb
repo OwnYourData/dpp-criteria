@@ -8,9 +8,11 @@
 #   link to exactly that state and to the list of criteria;
 # - artifacts: the artifact sets that criteria name (check.releases[].artifacts
 #   and check.artifacts), newest first, each with a link to its description at
-#   the commit and, if the description names one, to the page of the publisher;
+#   the commit and, if the description names them, to the page of the
+#   publisher and the archive it publishes (with its SHA-256);
 # - guidance: the guidance documents that data points name in basis, per
-#   regime;
+#   regime; where guidance/ describes the document under that address, with
+#   its id, page and SHA-256;
 # - standards: the harmonised standards that criteria name in basis.
 #
 # The commit and its date come from `git log` in the checkout or, in a copy
@@ -61,15 +63,19 @@ artifacts = referenced_artifacts(criteria).map do |id|
   a = load_yaml(File.join(root, "artifacts", "#{id}.yaml"))
   {
     "id" => a["id"], "name" => a["name"], "publisher" => a["publisher"], "version" => a["version"],
-    "published" => a["published"]&.to_s, "page" => a["page"],
+    "published" => a["published"]&.to_s, "page" => a["page"], "archive" => a["archive"],
     "description_url" => "#{REPOSITORY}/blob/#{commit}/artifacts/#{id}.yaml"
   }.compact
 end.sort_by { |a| [a["published"] || "", a["version"]] }.reverse
 
+documents = Dir[File.join(root, "guidance", "*.yaml")].sort.map { |f| load_yaml(f) }
 guidance = datapoints.flat_map do |d|
   Array(d["basis"]).select { |b| b["kind"] == "guidance" }.map do |b|
+    doc = documents.find { |g| b["url"] && g.dig("document", "url") == b["url"] }
     { "regime" => d["regime"], "label" => REGIME_LABELS.fetch(d["regime"], "#{d['regime']} data points"),
-      "source" => b["source"], "url" => b["url"] }.compact
+      "source" => b["source"], "url" => b["url"], "id" => doc&.fetch("id"), "version" => doc&.fetch("version"),
+      "page" => doc&.fetch("page", nil), "sha256" => doc&.dig("document", "sha256"),
+      "description_url" => doc && "#{REPOSITORY}/blob/#{commit}/guidance/#{doc['id']}.yaml" }.compact
   end
 end.uniq.sort_by { |g| [g["regime"], g["source"]] }
 

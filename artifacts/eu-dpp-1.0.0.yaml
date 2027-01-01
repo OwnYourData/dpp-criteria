@@ -9,18 +9,18 @@ licence:
   text:
     url: https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/EUPL-1.2.txt
     sha256: 57fb42fbcd0b037ce528ed8f72f1ec095d67bc6825ecf1448ff39be1fe68a4b4
-archive:
-  url: https://single-market-economy.ec.europa.eu/document/download/5fad8a3a-9c18-486d-be02-01eb540e91e8_en?filename=DPP%20Registry%20%E2%80%93%20Semantic%20Data%20Artifacts.zip
-  sha256: 46b753cdcdf11d3dba9d045c2c8410eabe41125c741e5240499c0ca0fccd2ddd
 source:
   repository: https://github.com/openepcis/validator-resources-openepcis
   commit: 16cc610dd79b966cfcfc629221915be65c24aee6
   url: https://raw.githubusercontent.com/openepcis/validator-resources-openepcis/16cc610dd79b966cfcfc629221915be65c24aee6/
 notes: >-
-  The archive of the European Commission is not served to automated clients,
-  so the files are fetched unchanged from the OpenEPCIS validator resources.
-  Compared against the archive with the SHA-256 above, the 18 JSON Schemas are
-  byte for byte the same, and the single file into which OpenEPCIS merges the
+  The European Commission published this release on 30 October 2026 as an
+  archive with SHA-256
+  46b753cdcdf11d3dba9d045c2c8410eabe41125c741e5240499c0ca0fccd2ddd. At the
+  address of that archive the Commission now offers release 2.0.0
+  (eu-dpp-2.0.0), and it no longer publishes this release. The files are
+  fetched unchanged from the OpenEPCIS validator resources. Compared against
+  the archive of this release, the 18 JSON Schemas are byte for byte the same, and the single file into which OpenEPCIS merges the
   17 SKOS vocabularies of the archive holds exactly their triples. Each file is
   checked against its SHA-256 below before it is used.
 files:

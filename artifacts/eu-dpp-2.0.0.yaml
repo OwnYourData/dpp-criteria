@@ -9,6 +9,9 @@ licence:
   text:
     url: https://repository.product-passport.ec.europa.eu/semantics/LICENSE
     sha256: 14050e432b8e4599073ba7e40d4655e3622738de48264cd16cabaa2ad447a3b6
+archive:
+  url: https://single-market-economy.ec.europa.eu/document/download/5fad8a3a-9c18-486d-be02-01eb540e91e8_en?filename=DPP%20Registry%20%E2%80%93%20Semantic%20Data%20Artifacts.zip
+  sha256: b909056e9f54c06929662963573666a456eccca0421be63a367cc7ce24dd7648
 page: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en
 source:
   repository: https://repository.product-passport.ec.europa.eu/semantics/
@@ -19,9 +22,8 @@ notes: >-
   release manifests and example passports of the core, of batteries and of
   the battery subgroups evb, ind and lmt. The files are fetched unchanged from
   the repository of the registry, where they are published under the same
-  paths as in the archive the European Commission offers for download
-  (SHA-256 b909056e9f54c06929662963573666a456eccca0421be63a367cc7ce24dd7648);
-  they are byte for byte those of the archive. The archive also holds
+  paths as in the archive the European Commission offers for download (archive
+  above); they are byte for byte those of the archive. The archive also holds
   products/batteries/2.0.0/manifest-legacy.json, which the repository does not
   serve and which is not used here. Each file is checked against its SHA-256
   below before it is used. © European Union, 2026; licensed under CC BY 4.0;

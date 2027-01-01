@@ -1,0 +1,15 @@
+id: eu-batteries-data-points
+name: 'Guidance Document: Digital Batteries Passport – data points by category'
+version: '5'
+publisher: European Commission
+published: 2026-12-23
+page: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en
+document:
+  url: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
+  sha256: f636cb58b1474a11efe7687258acd77d4dbf06ceb47c1bba902b69e3e767d0df
+notes: >-
+  The battery data points in datapoints/batt/ follow this version of the
+  guidance and name it in their basis. The European Commission offers the
+  guidance as a PDF under the address above, which has stayed the same from
+  version to version; the SHA-256 is that of version 5. The document itself is
+  not in this repository.
