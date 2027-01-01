@@ -7,7 +7,7 @@ operator:
   country: AT
 entry:
   source: operator
-  as_of: 2026-10-28
+  as_of: 2027-01-02
 licence:
   text: Apache-2.0
   spdx: [Apache-2.0]
@@ -19,6 +19,8 @@ example_passports:
     label: reference passport with integrity proof, held in a pod
   - product_id: https://id.ownyourdata.eu/01/09520123456788/21/TEST-SIG-0002
     label: signed reference passport held by the service itself, identifier on its own host
+  - product_id: https://id.ownyourdata.eu/01/09520123456788/21/TEST-LMT-0001
+    label: reference passport in the form of the EU registry's Semantic Data Artifacts 2.0.0, an invented battery of a light means of transport, signed and attested
 check:
   mode: full-daily
 contact: office@ownyourdata.eu

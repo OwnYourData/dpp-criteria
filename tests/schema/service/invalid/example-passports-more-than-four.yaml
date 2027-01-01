@@ -18,4 +18,5 @@ example_passports:
   - { product_id: "https://dpp.example.org/01/2", label: two }
   - { product_id: "https://dpp.example.org/01/3", label: three }
   - { product_id: "https://dpp.example.org/01/4", label: four }
+  - { product_id: "https://dpp.example.org/01/5", label: five }
 listed_since: 2026-10-18

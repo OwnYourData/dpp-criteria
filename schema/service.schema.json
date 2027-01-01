@@ -42,7 +42,7 @@
     "source_code": { "type": "string", "pattern": "^https://", "description": "Public repository of the software, if any." },
     "example_passports": {
       "type": "array",
-      "maxItems": 3,
+      "maxItems": 4,
       "description": "Product identifiers of passports the service publishes; checked with dpplint.",
       "items": {
         "type": "object",

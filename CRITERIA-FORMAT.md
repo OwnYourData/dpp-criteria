@@ -646,16 +646,29 @@ checkout of this repository checks against (`schema/checked-against.schema.json`
 - `criteria`: the commit of the checkout and its date, with links to exactly
   that state and to the list of criteria;
 - `artifacts`: the artifact sets that criteria name, newest first, each with a
-  link to its description at that commit and, where the description has one,
-  its `page`;
+  link to its description at that commit and, where the description has them,
+  its `page` and `archive`;
 - `guidance`: the guidance documents that data points name in `basis`, per
-  regime;
+  regime; where `guidance/` describes the document under the same address,
+  with its `id`, `version`, `page` and the SHA-256 of the document;
 - `standards`: the harmonised standards that criteria name in `basis`.
 
 A runner builds this file when it is built and shows it next to its results,
 together with the sentence that results are no certification. Nothing in it
-is maintained by hand: it changes with the criteria, artifact sets and data
-points it is built from.
+is maintained by hand: it changes with the criteria, artifact sets, guidance
+documents and data points it is built from.
+
+With the `archive` of the newest artifact set and the SHA-256 of a guidance
+document, a runner can tell that the publisher now serves something else
+under the same address, for example a newer release.
+
+### Guidance documents
+
+`guidance/<id>.yaml` (`schema/guidance.schema.json`) describes a guidance
+document that data points follow: `name`, `version`, `publisher`,
+`published`, the `page` of the publisher where it offers the current version
+and the `document` (its address and the SHA-256 of the version the data
+points follow). The document itself is not in this repository.
 
 ### Controlled feature flags
 
@@ -693,7 +706,7 @@ licence:
   text: Apache-2.0                     # as shown to people
   spdx: [Apache-2.0]                   # SPDX identifiers, empty if none applies
 source_code: https://github.com/OwnYourData/dpp-service-public   # optional
-example_passports:                     # optional, at most 3, checked with dpplint
+example_passports:                     # optional, at most 4, checked with dpplint
   - product_id: https://dpp.oydapp.eu/01/09520123456788/21/000001
     label: reference passport
 check:
@@ -764,7 +777,7 @@ Rules:
   may not appear in both lists.
 - `test_data` must point to a passport that stays online for as long as the
   service is listed. It is ideally a passport made for this purpose.
-- `example_passports` lists up to three product identifiers of published
+- `example_passports` lists up to four product identifiers of published
   passports. dpp-validator checks them with dpplint in the same run as the
   service. A sample file is not a product identifier and is not listed here.
 - Credentials are never stored in the repository. An operator who wants
